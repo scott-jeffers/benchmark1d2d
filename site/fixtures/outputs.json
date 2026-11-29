@@ -1,17 +1,17 @@
 {
  "A12-010": {
   "openswmm-2d": {
-   "bytes": 2133510,
-   "date": "2026-11-23",
-   "run": 45256536679,
-   "sha256": "cbd73c2d67873b0365e0aafac360df593c179090b1e38de155be4f24ab5182ce",
+   "bytes": 2133509,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "10af9297466cc0d104e34244b3dcabd00128f615d11043d95385699da02f667f",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A12-010.openswmm-2d.outputs.zip"
   },
   "openswmm-2d-x": {
-   "bytes": 4309930,
-   "date": "2026-11-23",
-   "run": 45256536679,
-   "sha256": "f11ff10f21aad7f6314e15214a472300b96158585338356f793a4e434d8efbfc",
+   "bytes": 4309929,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "c5f728e655010e38fd5a8cba3e3a2b96c4671fd36edcaabdf6a4649486b7eb8c",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A12-010.openswmm-2d-x.outputs.zip"
   },
   "swmm-anuga": {
@@ -24,17 +24,17 @@
  },
  "A12-011": {
   "openswmm-2d": {
-   "bytes": 4884917,
-   "date": "2026-11-23",
-   "run": 45256536679,
-   "sha256": "3dae0e415273886fd8cc611503116cb85ef1843d6589a7d5fa7af800fe40245a",
+   "bytes": 4899169,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "d7a9e6e7392b9cb25243682a16a6625d157ccdf0e470e3339c70dc8ce41b02c4",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A12-011.openswmm-2d.outputs.zip"
   },
   "openswmm-2d-x": {
-   "bytes": 9464449,
-   "date": "2026-11-23",
-   "run": 45256536679,
-   "sha256": "8c4cbde537014132a07a0c158084e0f22c2461432fc8f8f60a412e7770e4e833",
+   "bytes": 9510775,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "10b3dc8bbe03a11df5fad52dd8465a3c4efef79efe20cfc4eb713b6eeea6f2d0",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A12-011.openswmm-2d-x.outputs.zip"
   },
   "swmm-anuga": {
@@ -47,17 +47,17 @@
  },
  "A12-012": {
   "openswmm-2d": {
-   "bytes": 535590,
-   "date": "2026-11-23",
-   "run": 45256536679,
-   "sha256": "88f4975c199a30f0a7c0a4e34a60ceade25cfd7f42c52b5e380c4074aa503006",
+   "bytes": 535589,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "990aeb7c4adcb3331de8a13d776000ed5cebe99c253c04c873bebc6249825456",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A12-012.openswmm-2d.outputs.zip"
   },
   "openswmm-2d-x": {
-   "bytes": 1038629,
-   "date": "2026-11-23",
-   "run": 45256536679,
-   "sha256": "91b78566d0c20d387c2fe3122441d5cf27cfc33c824619808e16421f34a768c5",
+   "bytes": 1038630,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "549f7536f2200a8b52f625e66fee8f3f3d1233e98fd8f98cc056b0210b55c03c",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A12-012.openswmm-2d-x.outputs.zip"
   },
   "swmm-anuga": {
@@ -77,10 +77,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-001.hydra-uds.outputs.zip"
   },
   "openswmm-dw": {
-   "bytes": 15163,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "ef744b7684c831635743e7ead9e452025e43bb3bb2531c0a6bcddaa854fef9e3",
+   "bytes": 15164,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "fa3bc00e88611ef3ec896839a719f050e1e674ab1d121e15abaf86c8b4ae6f51",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-001.openswmm-dw.outputs.zip"
   },
   "openswmm-dw-converged": {
@@ -98,17 +98,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-001.openswmm-fv.outputs.zip"
   },
   "swmm515": {
-   "bytes": 15138,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "da54280192c0d56fea5224c3fb4211371a9dc143e83295ce61bd05342150bc2d",
+   "bytes": 15140,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "888df1dbc278a90d0d6666c1f49392a0fd886c4525fb867ac2be424e6f9829ed",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-001.swmm515.outputs.zip"
   },
   "swmm524": {
    "bytes": 15141,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "e29413686b42fe974e8dcb8ce4c8b36f572b513902bed71e5e93166fcb470e6a",
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "849e06bc4bc3ff8f5463430ad6a024eebaa55d4fadf778aab66aad6e72611462",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-001.swmm524.outputs.zip"
   }
  },
@@ -121,10 +121,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-002.hydra-uds.outputs.zip"
   },
   "openswmm-dw": {
-   "bytes": 6067,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "be135fb63b985daaf484aedda40d63d4d22a33e4a00c0acc66a171326ddca6cf",
+   "bytes": 6066,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "8a6d1571a70bb563c64c3f6ea60051d303317af3d794bc6d1af58979aca42086",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-002.openswmm-dw.outputs.zip"
   },
   "openswmm-dw-converged": {
@@ -142,17 +142,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-002.openswmm-fv.outputs.zip"
   },
   "swmm515": {
-   "bytes": 6081,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "497b9edb7f7dac3a30c69a2c4818c9e9258bc27f74ccfe6fc03feb8916d5483c",
+   "bytes": 6083,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "74319bdff52d49c0e84fbd3ca0ecb62971d47f370c360cf933726cc0470f839e",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-002.swmm515.outputs.zip"
   },
   "swmm524": {
    "bytes": 6101,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "cf9cba0acf25ca246a9db90322136390ddc31edf093f73e95fba56ff3579040a",
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "d8c9df9599fe4b6e11fc06eaba00c5ada989c1a27064094d3c9e075f5c6952fc",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-002.swmm524.outputs.zip"
   }
  },
@@ -165,10 +165,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-003.hydra-uds.outputs.zip"
   },
   "openswmm-dw": {
-   "bytes": 6135,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "b816037849d6f30c99dd190ea07f0054aba9a353407b3c3a8d516533371bb3a6",
+   "bytes": 6136,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "1a624c080bdbdb4ec6e8884b43252c5598891dc776b4c2992896cbc3ca9b5554",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-003.openswmm-dw.outputs.zip"
   },
   "openswmm-dw-converged": {
@@ -186,17 +186,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-003.openswmm-fv.outputs.zip"
   },
   "swmm515": {
-   "bytes": 6024,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "86b6ce7a438453f9c49c596acd20285da4a0c7dd918c996ed70a956f4afd1341",
+   "bytes": 6023,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "d2ba6cfe651efba1a738b90aa899b490c0110508e88cc4a2e6fb033119e67a85",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-003.swmm515.outputs.zip"
   },
   "swmm524": {
-   "bytes": 6051,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "41599c12ac6d5133e496eafeba17fcfd4ae3deb36d2efac7e43fb663848c877d",
+   "bytes": 6050,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "4c29b26010691ccc4a8612e6df5402a6aa4908de35fdace923ee0c1df8810711",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-003.swmm524.outputs.zip"
   }
  },
@@ -210,9 +210,9 @@
   },
   "openswmm-dw": {
    "bytes": 6477,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "ebee7f29c8e99fef941a24ae6a881876a86014856a60b3ce0b5e337f27072836",
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "14e30740437a5c2c0935e6cb162be79a7bf3bec61d8dcd4edd5b5bac13056e2a",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-004.openswmm-dw.outputs.zip"
   },
   "openswmm-dw-converged": {
@@ -230,17 +230,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-004.openswmm-fv.outputs.zip"
   },
   "swmm515": {
-   "bytes": 6352,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "98fd5dd1cc048f1b8668639ab9746ea615ccdea1b610d1046aef17a8faffc8e7",
+   "bytes": 6356,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "3ca2f1bd64e627d27dee76b84733fa9ebf9207cdaf418ebf5d11cdbdd4972a1e",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-004.swmm515.outputs.zip"
   },
   "swmm524": {
-   "bytes": 6361,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "aeca1a6c70aa8a36533d4d20434129beec55b8bcace23708e249cbd340827327",
+   "bytes": 6364,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "b2e92085001cb71153a64d22572f0dbf59f81a5283393fff0bb590e8d8270518",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-004.swmm524.outputs.zip"
   }
  },
@@ -253,10 +253,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-005.hydra-uds.outputs.zip"
   },
   "openswmm-dw": {
-   "bytes": 14060,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "94576eceafcdd002418f0c9f9d7bf897c000ac36f79338aaa9b68037be83ba27",
+   "bytes": 14063,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "fb0d0c1d1f0d92c9517d4bfbc1e2c4274709ed43e18eee38a6f473c06597c4f9",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-005.openswmm-dw.outputs.zip"
   },
   "openswmm-dw-converged": {
@@ -274,17 +274,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-005.openswmm-fv.outputs.zip"
   },
   "swmm515": {
-   "bytes": 14004,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "d60579ed7bd7e8edb485f2a4613c52e08ea8caa9b122088b85ec4ff2c1b057c2",
+   "bytes": 14005,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "d18919c672dde8f42addace212a61443e19ad2e89d526b2098fa6edd148985a5",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-005.swmm515.outputs.zip"
   },
   "swmm524": {
-   "bytes": 14019,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "db66752a07e43cb84666a5655c3b21a61c73e849931040bb518c3cd3abef1135",
+   "bytes": 14020,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "4c116da2c91831cea1e49b926f57220f0ff3f3af583029c21b2671f6ea3e8412",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1D-005.swmm524.outputs.zip"
   }
  },
@@ -340,9 +340,9 @@
   },
   "openswmm-dw": {
    "bytes": 684266,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "04845c2515254616cf6eedf9c1c9fa176400fa49475b63c34c8117cb066e087a",
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "4c3c7313fdfcfe3fd2b438eb820d8f18386a09207bf2c82aa627b1f88386f9eb",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-001.openswmm-dw.outputs.zip"
   },
   "openswmm-dw-converged": {
@@ -360,17 +360,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-001.openswmm-fv.outputs.zip"
   },
   "swmm515": {
-   "bytes": 683131,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "a0285de0d8112d0c75f1027e0f8070c1ca834cda0e4b734345f15edd779fa857",
+   "bytes": 683129,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "2e768de897fdcdd4c19ee4cc6c4fae57a15bd732b5bae1888c091a3a5432d771",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-001.swmm515.outputs.zip"
   },
   "swmm524": {
-   "bytes": 683263,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "adc3c169dee3aab65d98add457a1f17a2c6c1eff779730c0fa2aa42c67fd7a57",
+   "bytes": 683262,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "685d4300a3ebb91b046d81b24f9f8484cb1f5c05412a419541c1a968ad44f7d6",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-001.swmm524.outputs.zip"
   },
   "swmm524-converged": {
@@ -418,17 +418,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-010.geoclaw.outputs.zip"
   },
   "hecras": {
-   "bytes": 3109841,
-   "date": "2026-11-23",
-   "run": 45256771854,
-   "sha256": "df0f68de531b8faf8b204b0ffac10164a1987ec30027d403b43ea40a53c2daf0",
+   "bytes": 3110320,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "125ad9d0b06d7264066f648b1116e339b5702b2953188ee12be8901bfa5513bf",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-010.hecras.outputs.zip"
   },
   "hecras-em": {
-   "bytes": 4586446,
-   "date": "2026-11-23",
-   "run": 45256771854,
-   "sha256": "cf46ae28acbf4a63cbc534783a98c25c97b976d2e75c706ebad04a1a075e27a9",
+   "bytes": 4505476,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "ddaa9e01e7b0744a0fc3de7b06a92d8ee748e14be2f12ca82f5013f77af4563f",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-010.hecras-em.outputs.zip"
   },
   "hydra-uds": {
@@ -481,10 +481,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-010.lisflood-fv1.outputs.zip"
   },
   "openswmm-dw": {
-   "bytes": 150561,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "8a093bec56d66b387af44e9b2a3be6e7c8a31bd1cd3a4e656c46c6d35e0f16b4",
+   "bytes": 150558,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "d459d17907f16aeef38b25f60af6c10cab2d41e99afe3ec5d0452a0cec998408",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-010.openswmm-dw.outputs.zip"
   },
   "openswmm-dw-converged": {
@@ -502,17 +502,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-010.openswmm-fv.outputs.zip"
   },
   "swmm515": {
-   "bytes": 154541,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "1734019b2f5349adb10f6fdbec3a3d6a0747255490ff104657fe6ff86c2d3886",
+   "bytes": 154530,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "4002f79e2eb3cd02211c63ec8c1bc113c57cd54d9bd17ee67ec6df598b675950",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-010.swmm515.outputs.zip"
   },
   "swmm524": {
-   "bytes": 154592,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "e31223308e7ff3d8cc4b30d85af77a3ac9d2134e299704e699cf7beb245fafbf",
+   "bytes": 154576,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "a800c49f0cae8436b24c770e628ca7a26f81236fcae193cbdafb145fa7a63180",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-010.swmm524.outputs.zip"
   },
   "swmm524-converged": {
@@ -560,17 +560,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-011.geoclaw.outputs.zip"
   },
   "hecras": {
-   "bytes": 3172520,
-   "date": "2026-11-23",
-   "run": 45256771854,
-   "sha256": "782e0a153d661c51bb3c869842d950c1869523f0f5780a04b18d1300ed828f79",
+   "bytes": 3172877,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "b44ad571f618939f775636bb1e6b756d9ff5bbdfabca67473bd5d012574d2d27",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-011.hecras.outputs.zip"
   },
   "hecras-em": {
-   "bytes": 5693466,
-   "date": "2026-11-23",
-   "run": 45256771854,
-   "sha256": "2fe8bbbce1e63414269f3aafe79fdb81eed85ee5251c48718b4b5ef9a78ff8a5",
+   "bytes": 5693293,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "1990de0b43578b834cd5e659cc3121cb9e37bd4d5dcf691110ec844a8276ecb6",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-011.hecras-em.outputs.zip"
   },
   "hydra-uds": {
@@ -623,10 +623,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-011.lisflood-fv1.outputs.zip"
   },
   "openswmm-dw": {
-   "bytes": 156694,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "bf61e098e2248baa4d85e212e1e73994059bf8fbb087f8570c955274ec57067d",
+   "bytes": 156696,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "262c122657b6c1ccada7ac89f7a7e77041df6393d307c9418341f0b310f17e38",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-011.openswmm-dw.outputs.zip"
   },
   "openswmm-dw-converged": {
@@ -644,17 +644,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-011.openswmm-fv.outputs.zip"
   },
   "swmm515": {
-   "bytes": 159152,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "44e54f2f545c044ce96f4ec515c7eb9e69cd8814d7cc3aeeadff167e79bbcf7e",
+   "bytes": 159144,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "65e1686b71aab62f971c5b56ac6e9df911ef266be902b61bac4577adfd25ba28",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-011.swmm515.outputs.zip"
   },
   "swmm524": {
-   "bytes": 159212,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "ae5f6aa50b1966ef0b9eef8609e4a9c2cacf0acabcaff64bde84587f5cfef0a0",
+   "bytes": 159214,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "20c76d28c9c6b56fc1d655e5949ca212429a8d74112cd38ae959d82ff488ba26",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-011.swmm524.outputs.zip"
   },
   "swmm524-converged": {
@@ -702,10 +702,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-020.hydra-uds.outputs.zip"
   },
   "openswmm-dw": {
-   "bytes": 893376,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "0e4704f5b466848ea6f7941f468c247e1404545499f35407215c2b041a01983c",
+   "bytes": 893373,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "a6e3d11c67c51bfcd1a5b50d84d523356cdb0e76cae00afc30f278dc5f153dca",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-020.openswmm-dw.outputs.zip"
   },
   "openswmm-dw-converged": {
@@ -723,17 +723,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-020.openswmm-fv.outputs.zip"
   },
   "swmm515": {
-   "bytes": 893851,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "3a833b9adb0b4351b9b491d20fe4a7d4d430b5e59dc25f9c26af9e7646d00370",
+   "bytes": 893849,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "9686ced02773bfd8a0102c26a8e1644931d5a0882f116d754dbeee1fad63013f",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-020.swmm515.outputs.zip"
   },
   "swmm524": {
-   "bytes": 893821,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "a324851820aec34075379b7f5d27696f761016004bf9720723a93d8336602740",
+   "bytes": 893812,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "aebd0fbc61a98da00be2540357f7d72f130d1d3c08101d4cdaa1638b03bcb0d9",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-020.swmm524.outputs.zip"
   },
   "swmm524-converged": {
@@ -788,10 +788,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-040.landlab.outputs.zip"
   },
   "lisflood-acc": {
-   "bytes": 71124,
-   "date": "2026-11-23",
-   "run": 45256771854,
-   "sha256": "6d4cc6f531956bd962562905289400087d03bc31a95eece4cff2bbb5f10fd561",
+   "bytes": 71127,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "eb3e0f86a9deea433b96eb83d6d1102195ba9fed3527fde36546f2570e512a46",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-040.lisflood-acc.outputs.zip"
   },
   "lisflood-dg2": {
@@ -809,10 +809,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-040.lisflood-fv1.outputs.zip"
   },
   "openswmm-dw": {
-   "bytes": 172423,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "568ddace38d24be6dd89b06608552c02a65a85f239cf9e12d55cdb229639c774",
+   "bytes": 172421,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "41329ef9286e6c2a2a01960fd24c0b6887c04b4e5f03821dc13c7f15aaca0614",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-040.openswmm-dw.outputs.zip"
   },
   "openswmm-dw-converged": {
@@ -830,17 +830,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-040.openswmm-fv.outputs.zip"
   },
   "swmm515": {
-   "bytes": 172967,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "3859a6f1bce817ba932a399aa9e1d55937eb845c142b1f9903b87df0cfb046ed",
+   "bytes": 172965,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "2bb323bad85029085e39df77d9e31e8dcf29955c362626b22817f8123215e4c6",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-040.swmm515.outputs.zip"
   },
   "swmm524": {
-   "bytes": 173039,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "9507f8d7c1eed1ff304fdf0031df8cc0966840c1cf37121eb7317caf87f673b5",
+   "bytes": 173042,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "559ecc071361a59ae077ad5fcde90a91d61c5ecb2f6bd1b7636792b727c77c5f",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-040.swmm524.outputs.zip"
   },
   "swmm524-converged": {
@@ -895,10 +895,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-041.landlab.outputs.zip"
   },
   "lisflood-acc": {
-   "bytes": 74446,
-   "date": "2026-11-23",
-   "run": 45256771854,
-   "sha256": "0bec733464baac8fe1aa3505c87f6a1fc37f6b83a23de93ca57b2f121a6fc40c",
+   "bytes": 74443,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "65c8f6c8e3c0b7aba29f9512a64206f4741e4e9d7f06d41940e7d6eeeb49522a",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-041.lisflood-acc.outputs.zip"
   },
   "lisflood-dg2": {
@@ -917,9 +917,9 @@
   },
   "openswmm-dw": {
    "bytes": 207486,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "7d19d9d83ea85b05b720dcb22d6fb981ff9df90f4dec7f4162790a3730a75d1c",
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "c00538b4dca9fe50c4e7353191648c8901435c9f151ebbb415b32f4a8405c232",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-041.openswmm-dw.outputs.zip"
   },
   "openswmm-dw-converged": {
@@ -937,17 +937,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-041.openswmm-fv.outputs.zip"
   },
   "swmm515": {
-   "bytes": 202685,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "bbcfa7757e2fe029e50e8e13b13fef4349d7261e220ae47436cb72cecc8cfce8",
+   "bytes": 202686,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "94bd5c5fa92ddcd8f9a6e90c7747dd67142083d9e543456ef0462899b3803e2d",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-041.swmm515.outputs.zip"
   },
   "swmm524": {
-   "bytes": 202870,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "6cf7cc5a2ebdf6c89a19a4682ac8c1a1e103f28f61a975fa0ba58e15c4bbabcc",
+   "bytes": 202873,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "7ad071ac06ba6df3a5013c94fa52962cc2e5eb34a5bd77ebc861d4e1a4bf84d0",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-041.swmm524.outputs.zip"
   },
   "swmm524-converged": {
@@ -1002,10 +1002,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-042.landlab.outputs.zip"
   },
   "lisflood-acc": {
-   "bytes": 70582,
-   "date": "2026-11-23",
-   "run": 45256771854,
-   "sha256": "d5c51155625c33b5565758468bc12f48739fb5d8572a5733486841c36d694932",
+   "bytes": 70581,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "69a0c71d7e0f012fbbfe01e36174d3d43638ea39536424486504467a982a0cb9",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-042.lisflood-acc.outputs.zip"
   },
   "lisflood-dg2": {
@@ -1023,10 +1023,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-042.lisflood-fv1.outputs.zip"
   },
   "openswmm-dw": {
-   "bytes": 202828,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "ac0e43b4048dbe43d885106c53476ebd2a8f893b20ac005b551a3174c23297e5",
+   "bytes": 202829,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "603f705590a90cf9e5786a9e73c3119d719958450549fef7e2800338fc857a0c",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-042.openswmm-dw.outputs.zip"
   },
   "openswmm-dw-converged": {
@@ -1044,17 +1044,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-042.openswmm-fv.outputs.zip"
   },
   "swmm515": {
-   "bytes": 204317,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "21ef119b7d7a57d1c1a655fd1c6ab8f479dd3ddb0f8af2507daf7c104c11e930",
+   "bytes": 204320,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "eb2d4ee8a0f805a34049e0de6167de2a64a3643dfbdbd9ad5b2974420ab493f0",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-042.swmm515.outputs.zip"
   },
   "swmm524": {
-   "bytes": 204366,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "f8b4169ca2f81867c0dfc18562a04072e36e36d7c2f8f5d77c8fcb07ac828025",
+   "bytes": 204365,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "8da925805134defcbf7013adc3c72cb9db4f52e195020692728da1c1afb20f7a",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-042.swmm524.outputs.zip"
   },
   "swmm524-converged": {
@@ -1109,10 +1109,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-043.hydra-uds.outputs.zip"
   },
   "landlab": {
-   "bytes": 25381,
-   "date": "2026-11-23",
-   "run": 45275532064,
-   "sha256": "ff30f9289a8437bfce4af69bf48c0a88e9dedf9c883834171efd01c37c39800a",
+   "bytes": 25382,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "4b338004ec0eff83df0bd619155de20c1c9f0522fbc6b0bf238e4b810a323dc8",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-043.landlab.outputs.zip"
   },
   "lisflood-acc": {
@@ -1137,10 +1137,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-043.lisflood-fv1.outputs.zip"
   },
   "openswmm-dw": {
-   "bytes": 287719,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "5625361d10d0c068996223c83f84b4d0c67a4e6e91b49d9c737f33eaf7823d83",
+   "bytes": 287715,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "f875d4008474fdff2fa66cedf78bfb1be54d6546f2675615636ae970134f89bb",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-043.openswmm-dw.outputs.zip"
   },
   "openswmm-dw-converged": {
@@ -1158,17 +1158,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-043.openswmm-fv.outputs.zip"
   },
   "swmm515": {
-   "bytes": 289825,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "094875da52badd2770a57909eb0b1ce57eb6a7e4bdcf9234bd652fcfa85ab8cf",
+   "bytes": 289822,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "78555e3e72def6abd88ee206c7802e69983b915c264d26d15113b5d555bfd239",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-043.swmm515.outputs.zip"
   },
   "swmm524": {
-   "bytes": 289879,
-   "date": "2026-11-23",
-   "run": 45256536521,
-   "sha256": "5d92a25de25ea8b350d97e1016ddfd7453ef36c4695c03a0f7abbc42078fb15f",
+   "bytes": 289876,
+   "date": "2026-11-29",
+   "run": 46260351001,
+   "sha256": "ad16485ecfd895b43258e32b7c08cd4f0eb9d9874ba2d8efecce3f627c6ecbae",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-043.swmm524.outputs.zip"
   },
   "swmm524-converged": {
