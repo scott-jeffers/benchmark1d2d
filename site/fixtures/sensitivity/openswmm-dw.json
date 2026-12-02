@@ -1,0 +1,758 @@
+{
+ "model": "openswmm-dw",
+ "date": "2026-12-01",
+ "script": "scripts/sensitivity.py",
+ "variants": {
+  "published": "As published",
+  "default-iteration": "SWMM's own iteration defaults (HEAD_TOLERANCE 0.0015 m, MAX_TRIALS 8)",
+  "converged-iteration": "Iteration converged: HEAD_TOLERANCE 0.00001 m, MAX_TRIALS 20",
+  "normal-flow-froude": "NORMAL_FLOW_LIMITED FROUDE",
+  "normal-flow-slope": "NORMAL_FLOW_LIMITED SLOPE",
+  "damping-none": "INERTIAL_DAMPING NONE",
+  "damping-full": "INERTIAL_DAMPING FULL",
+  "variable-step-0.5": "VARIABLE_STEP 0.5 (smaller time steps)"
+ },
+ "tests": {
+  "A1D-005": {
+   "low": 0.025266252071600347,
+   "low_variant": "published",
+   "high": 1.4823821798954084,
+   "high_variant": "damping-full",
+   "published": 0.025266252071600347,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 0.025266252071600347,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "default-iteration": {
+     "completed": true,
+     "percent_difference": 0.025266252071600347,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "converged-iteration": {
+     "completed": true,
+     "percent_difference": 0.025266252071600347,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "normal-flow-froude": {
+     "completed": true,
+     "percent_difference": 0.025266252071600347,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "normal-flow-slope": {
+     "completed": true,
+     "percent_difference": 0.025266252071600347,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "damping-none": {
+     "completed": true,
+     "percent_difference": 0.025266252071600347,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "damping-full": {
+     "completed": true,
+     "percent_difference": 1.4823821798954084,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "variable-step-0.5": {
+     "completed": true,
+     "percent_difference": 0.025266252071600347,
+     "observed_order": null,
+     "engine_flagged": false
+    }
+   }
+  },
+  "A1F-020": {
+   "low": 43.90736595314383,
+   "low_variant": "converged-iteration",
+   "high": 6007.465889360986,
+   "high_variant": "damping-none",
+   "published": 98.87694340660467,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 98.87694340660467,
+     "observed_order": 0.20892196252361744,
+     "engine_flagged": true
+    },
+    "default-iteration": {
+     "completed": true,
+     "percent_difference": 80.69914021767438,
+     "observed_order": 0.13323944423488532,
+     "engine_flagged": true
+    },
+    "converged-iteration": {
+     "completed": true,
+     "percent_difference": 43.90736595314383,
+     "observed_order": -0.14928115116097104,
+     "engine_flagged": false
+    },
+    "normal-flow-froude": {
+     "completed": true,
+     "percent_difference": 62.02384503966991,
+     "observed_order": 0.5453275525920392,
+     "engine_flagged": true
+    },
+    "normal-flow-slope": {
+     "completed": true,
+     "percent_difference": 88.56096248561656,
+     "observed_order": 0.2980385746726569,
+     "engine_flagged": true
+    },
+    "damping-none": {
+     "completed": true,
+     "percent_difference": 6007.465889360986,
+     "observed_order": 0.4706938870210983,
+     "engine_flagged": true
+    },
+    "damping-full": {
+     "completed": true,
+     "percent_difference": 52.35231043177862,
+     "observed_order": 0.4630725395632028,
+     "engine_flagged": true
+    },
+    "variable-step-0.5": {
+     "completed": true,
+     "percent_difference": 100.0643604832634,
+     "observed_order": 0.06346408101130671,
+     "engine_flagged": true
+    }
+   }
+  },
+  "A1F-040": {
+   "low": 105.31619299577376,
+   "low_variant": "converged-iteration",
+   "high": 14814.91581813653,
+   "high_variant": "damping-none",
+   "published": 236.3437630581561,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 236.3437630581561,
+     "observed_order": -3.877266473099079,
+     "engine_flagged": true
+    },
+    "default-iteration": {
+     "completed": true,
+     "percent_difference": 193.95957385692685,
+     "observed_order": -0.4437281186718645,
+     "engine_flagged": true
+    },
+    "converged-iteration": {
+     "completed": true,
+     "percent_difference": 105.31619299577376,
+     "observed_order": -4.676214998874954,
+     "engine_flagged": true
+    },
+    "normal-flow-froude": {
+     "completed": true,
+     "percent_difference": 152.8868832845474,
+     "observed_order": -3.769145133404657,
+     "engine_flagged": true
+    },
+    "normal-flow-slope": {
+     "completed": true,
+     "percent_difference": 144.9182100675064,
+     "observed_order": -3.61263646168628,
+     "engine_flagged": true
+    },
+    "damping-none": {
+     "completed": true,
+     "percent_difference": 14814.91581813653,
+     "observed_order": -2.645186140704328,
+     "engine_flagged": true
+    },
+    "damping-full": {
+     "completed": true,
+     "percent_difference": 175.397975091316,
+     "observed_order": -0.793501895420134,
+     "engine_flagged": true
+    },
+    "variable-step-0.5": {
+     "completed": true,
+     "percent_difference": 186.29595730984914,
+     "observed_order": -0.6941512520265841,
+     "engine_flagged": true
+    }
+   }
+  },
+  "A1F-041": {
+   "low": 82.55232737627944,
+   "low_variant": "converged-iteration",
+   "high": 39043.328932463664,
+   "high_variant": "damping-none",
+   "published": 164.61840843950904,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 164.61840843950904,
+     "observed_order": -0.27125418076622193,
+     "engine_flagged": true
+    },
+    "default-iteration": {
+     "completed": true,
+     "percent_difference": 196.08511557143515,
+     "observed_order": -0.2635069563090922,
+     "engine_flagged": true
+    },
+    "converged-iteration": {
+     "completed": true,
+     "percent_difference": 82.55232737627944,
+     "observed_order": 0.00943411734973748,
+     "engine_flagged": true
+    },
+    "normal-flow-froude": {
+     "completed": true,
+     "percent_difference": 187.37263056609302,
+     "observed_order": -0.1594761483653606,
+     "engine_flagged": true
+    },
+    "normal-flow-slope": {
+     "completed": true,
+     "percent_difference": 126.22288112424403,
+     "observed_order": -0.23235613298410254,
+     "engine_flagged": true
+    },
+    "damping-none": {
+     "completed": true,
+     "percent_difference": 39043.328932463664,
+     "observed_order": 0.0106944165965823,
+     "engine_flagged": true
+    },
+    "damping-full": {
+     "completed": true,
+     "percent_difference": 222.76728292433907,
+     "observed_order": -0.6595663655874703,
+     "engine_flagged": true
+    },
+    "variable-step-0.5": {
+     "completed": true,
+     "percent_difference": 191.50907442783614,
+     "observed_order": -0.43917442326804246,
+     "engine_flagged": true
+    }
+   }
+  },
+  "A1F-043": {
+   "low": 0.024982930806543957,
+   "low_variant": "damping-full",
+   "high": 0.047462459128013404,
+   "high_variant": "published",
+   "published": 0.047462459128013404,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 0.047462459128013404,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "default-iteration": {
+     "completed": true,
+     "percent_difference": 0.047462459128013404,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "converged-iteration": {
+     "completed": true,
+     "percent_difference": 0.047462459128013404,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "normal-flow-froude": {
+     "completed": true,
+     "percent_difference": 0.047462459128013404,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "normal-flow-slope": {
+     "completed": true,
+     "percent_difference": 0.047462459128013404,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "damping-none": {
+     "completed": true,
+     "percent_difference": 0.047462459128013404,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "damping-full": {
+     "completed": true,
+     "percent_difference": 0.024982930806543957,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "variable-step-0.5": {
+     "completed": true,
+     "percent_difference": 0.047462459128013404,
+     "observed_order": null,
+     "engine_flagged": false
+    }
+   }
+  },
+  "A1D-001": {
+   "low": 0.02610389805819402,
+   "low_variant": "damping-none",
+   "high": 0.029626532564419605,
+   "high_variant": "damping-full",
+   "published": 0.026705904970425465,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 0.026705904970425465,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "default-iteration": {
+     "completed": true,
+     "percent_difference": 0.026705904970425465,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "converged-iteration": {
+     "completed": true,
+     "percent_difference": 0.026705904970425465,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "normal-flow-froude": {
+     "completed": true,
+     "percent_difference": 0.026705904970425465,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "normal-flow-slope": {
+     "completed": true,
+     "percent_difference": 0.026705904970425465,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "damping-none": {
+     "completed": true,
+     "percent_difference": 0.02610389805819402,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "damping-full": {
+     "completed": true,
+     "percent_difference": 0.029626532564419605,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "variable-step-0.5": {
+     "completed": true,
+     "percent_difference": 0.026705904970425465,
+     "observed_order": null,
+     "engine_flagged": false
+    }
+   }
+  },
+  "A1F-042": {
+   "low": 141.6974435939953,
+   "low_variant": "converged-iteration",
+   "high": 97782.61918086262,
+   "high_variant": "damping-none",
+   "published": 193.63532465755225,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 193.63532465755225,
+     "observed_order": -0.3774595544672824,
+     "engine_flagged": true
+    },
+    "default-iteration": {
+     "completed": true,
+     "percent_difference": 269.2001117508281,
+     "observed_order": -0.6562193198895856,
+     "engine_flagged": true
+    },
+    "converged-iteration": {
+     "completed": true,
+     "percent_difference": 141.6974435939953,
+     "observed_order": 0.2701664546345106,
+     "engine_flagged": true
+    },
+    "normal-flow-froude": {
+     "completed": true,
+     "percent_difference": 252.55129072422565,
+     "observed_order": -0.4718143671929994,
+     "engine_flagged": true
+    },
+    "normal-flow-slope": {
+     "completed": true,
+     "percent_difference": 314.5602938288202,
+     "observed_order": -0.6712681636974565,
+     "engine_flagged": true
+    },
+    "damping-none": {
+     "completed": true,
+     "percent_difference": 97782.61918086262,
+     "observed_order": -1.9568973520672914,
+     "engine_flagged": true
+    },
+    "damping-full": {
+     "completed": true,
+     "percent_difference": 296.7042830352087,
+     "observed_order": -0.5428804340025918,
+     "engine_flagged": true
+    },
+    "variable-step-0.5": {
+     "completed": true,
+     "percent_difference": 201.6688686533981,
+     "observed_order": -0.30707288191349813,
+     "engine_flagged": true
+    }
+   }
+  },
+  "A1D-002": {
+   "low": 0.03356971345026465,
+   "low_variant": "published",
+   "high": 0.03356971345026465,
+   "high_variant": "published",
+   "published": 0.03356971345026465,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 0.03356971345026465,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "default-iteration": {
+     "completed": true,
+     "percent_difference": 0.03356971345026465,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "converged-iteration": {
+     "completed": true,
+     "percent_difference": 0.03356971345026465,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "normal-flow-froude": {
+     "completed": true,
+     "percent_difference": 0.03356971345026465,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "normal-flow-slope": {
+     "completed": true,
+     "percent_difference": 0.03356971345026465,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "damping-none": {
+     "completed": true,
+     "percent_difference": 0.03356971345026465,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "damping-full": {
+     "completed": true,
+     "percent_difference": 0.03356971345026465,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "variable-step-0.5": {
+     "completed": true,
+     "percent_difference": 0.03356971345026465,
+     "observed_order": null,
+     "engine_flagged": false
+    }
+   }
+  },
+  "A1D-004": {
+   "low": 4.470180770784313e-06,
+   "low_variant": "published",
+   "high": 4.470180770784313e-06,
+   "high_variant": "published",
+   "published": 4.470180770784313e-06,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 4.470180770784313e-06,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "default-iteration": {
+     "completed": true,
+     "percent_difference": 4.470180770784313e-06,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "converged-iteration": {
+     "completed": true,
+     "percent_difference": 4.470180770784313e-06,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "normal-flow-froude": {
+     "completed": true,
+     "percent_difference": 4.470180770784313e-06,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "normal-flow-slope": {
+     "completed": true,
+     "percent_difference": 4.470180770784313e-06,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "damping-none": {
+     "completed": true,
+     "percent_difference": 4.470180770784313e-06,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "damping-full": {
+     "completed": true,
+     "percent_difference": 4.470180770784313e-06,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "variable-step-0.5": {
+     "completed": true,
+     "percent_difference": 4.470180770784313e-06,
+     "observed_order": null,
+     "engine_flagged": false
+    }
+   }
+  },
+  "A1F-011": {
+   "low": 2.571311463615164,
+   "low_variant": "variable-step-0.5",
+   "high": 7.151948232937265,
+   "high_variant": "default-iteration",
+   "published": 6.700318894555737,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 6.700318894555737,
+     "observed_order": 0.40370292950772135,
+     "engine_flagged": false
+    },
+    "default-iteration": {
+     "completed": true,
+     "percent_difference": 7.151948232937265,
+     "observed_order": 1.1060500924062455,
+     "engine_flagged": false
+    },
+    "converged-iteration": {
+     "completed": true,
+     "percent_difference": 4.3081760844204515,
+     "observed_order": 0.7015539024879867,
+     "engine_flagged": false
+    },
+    "normal-flow-froude": {
+     "completed": true,
+     "percent_difference": 6.953573334234615,
+     "observed_order": 0.3769405363016727,
+     "engine_flagged": false
+    },
+    "normal-flow-slope": {
+     "completed": true,
+     "percent_difference": 6.700318894555737,
+     "observed_order": 0.40370292950772135,
+     "engine_flagged": false
+    },
+    "damping-none": {
+     "completed": true,
+     "percent_difference": 3.6225678421028644,
+     "observed_order": 0.6993920378026164,
+     "engine_flagged": false
+    },
+    "damping-full": {
+     "completed": true,
+     "percent_difference": 6.804398423852005,
+     "observed_order": 0.6373396861884502,
+     "engine_flagged": false
+    },
+    "variable-step-0.5": {
+     "completed": true,
+     "percent_difference": 2.571311463615164,
+     "observed_order": -0.019041078779538145,
+     "engine_flagged": false
+    }
+   }
+  },
+  "A1D-003": {
+   "low": 0.32667575085787115,
+   "low_variant": "published",
+   "high": 0.32667575085787115,
+   "high_variant": "published",
+   "published": 0.32667575085787115,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 0.32667575085787115,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "default-iteration": {
+     "completed": true,
+     "percent_difference": 0.32667575085787115,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "converged-iteration": {
+     "completed": true,
+     "percent_difference": 0.32667575085787115,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "normal-flow-froude": {
+     "completed": true,
+     "percent_difference": 0.32667575085787115,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "normal-flow-slope": {
+     "completed": true,
+     "percent_difference": 0.32667575085787115,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "damping-none": {
+     "completed": true,
+     "percent_difference": 0.32667575085787115,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "damping-full": {
+     "completed": true,
+     "percent_difference": 0.32667575085787115,
+     "observed_order": null,
+     "engine_flagged": false
+    },
+    "variable-step-0.5": {
+     "completed": true,
+     "percent_difference": 0.32667575085787115,
+     "observed_order": null,
+     "engine_flagged": false
+    }
+   }
+  },
+  "A1F-001": {
+   "low": 0.002152325911370469,
+   "low_variant": "normal-flow-froude",
+   "high": 0.10601547073455046,
+   "high_variant": "damping-full",
+   "published": 0.0024047658264260245,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 0.0024047658264260245,
+     "observed_order": 1.736701791334475,
+     "engine_flagged": false
+    },
+    "default-iteration": {
+     "completed": true,
+     "percent_difference": 0.0024025597104167704,
+     "observed_order": 1.7387249092373467,
+     "engine_flagged": false
+    },
+    "converged-iteration": {
+     "completed": true,
+     "percent_difference": 0.0024164549485646077,
+     "observed_order": 1.732175236000807,
+     "engine_flagged": false
+    },
+    "normal-flow-froude": {
+     "completed": true,
+     "percent_difference": 0.002152325911370469,
+     "observed_order": 1.8143895124819147,
+     "engine_flagged": false
+    },
+    "normal-flow-slope": {
+     "completed": true,
+     "percent_difference": 0.0024047658264260245,
+     "observed_order": 1.736701791334475,
+     "engine_flagged": false
+    },
+    "damping-none": {
+     "completed": true,
+     "percent_difference": 0.0024047658264260245,
+     "observed_order": 1.736701791334475,
+     "engine_flagged": false
+    },
+    "damping-full": {
+     "completed": true,
+     "percent_difference": 0.10601547073455046,
+     "observed_order": 0.038969453083640485,
+     "engine_flagged": false
+    },
+    "variable-step-0.5": {
+     "completed": true,
+     "percent_difference": 0.0024052088073425845,
+     "observed_order": 1.7365689244438995,
+     "engine_flagged": false
+    }
+   }
+  },
+  "A1F-010": {
+   "low": 6.384295614370156,
+   "low_variant": "converged-iteration",
+   "high": 31.145307461252063,
+   "high_variant": "damping-none",
+   "published": 10.967764186259597,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 10.967764186259597,
+     "observed_order": -0.03938345806374782,
+     "engine_flagged": false
+    },
+    "default-iteration": {
+     "completed": true,
+     "percent_difference": 7.482003384111123,
+     "observed_order": -0.6369070008708989,
+     "engine_flagged": true
+    },
+    "converged-iteration": {
+     "completed": true,
+     "percent_difference": 6.384295614370156,
+     "observed_order": -0.324228202901436,
+     "engine_flagged": false
+    },
+    "normal-flow-froude": {
+     "completed": true,
+     "percent_difference": 10.967764186259597,
+     "observed_order": -0.028972089421777314,
+     "engine_flagged": false
+    },
+    "normal-flow-slope": {
+     "completed": true,
+     "percent_difference": 10.90734121700681,
+     "observed_order": 0.01640091897573448,
+     "engine_flagged": false
+    },
+    "damping-none": {
+     "completed": true,
+     "percent_difference": 31.145307461252063,
+     "observed_order": 0.029864690200832877,
+     "engine_flagged": false
+    },
+    "damping-full": {
+     "completed": true,
+     "percent_difference": 21.5824861260101,
+     "observed_order": -0.3173932544722665,
+     "engine_flagged": false
+    },
+    "variable-step-0.5": {
+     "completed": true,
+     "percent_difference": 27.509538055795097,
+     "observed_order": -0.15410254313655908,
+     "engine_flagged": false
+    }
+   }
+  }
+ }
+}

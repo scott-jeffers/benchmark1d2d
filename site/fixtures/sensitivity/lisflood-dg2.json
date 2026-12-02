@@ -1,0 +1,93 @@
+{
+ "model": "lisflood-dg2",
+ "date": "2026-12-01",
+ "script": "scripts/sensitivity.py",
+ "variants": {
+  "published": "As published",
+  "cfl-0.2": "cfl 0.2 (smaller time steps)",
+  "cfl-0.33": "cfl 0.33"
+ },
+ "tests": {
+  "A1F-011": {
+   "low": 0.2246826523292942,
+   "low_variant": "cfl-0.2",
+   "high": 0.22473598354180094,
+   "high_variant": "published",
+   "published": 0.22473598354180094,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 0.22473598354180094,
+     "observed_order": 0.7848469695590229,
+     "engine_flagged": false
+    },
+    "cfl-0.2": {
+     "completed": true,
+     "percent_difference": 0.2246826523292942,
+     "observed_order": 0.7848648799152149,
+     "engine_flagged": false
+    },
+    "cfl-0.33": {
+     "completed": true,
+     "percent_difference": 0.22473598354180094,
+     "observed_order": 0.7848469695590229,
+     "engine_flagged": false
+    }
+   }
+  },
+  "A1F-001": {
+   "low": 0.02215060352613079,
+   "low_variant": "published",
+   "high": 0.023661955862889945,
+   "high_variant": "cfl-0.2",
+   "published": 0.02215060352613079,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 0.02215060352613079,
+     "observed_order": 1.0195421636365134,
+     "engine_flagged": false
+    },
+    "cfl-0.2": {
+     "completed": true,
+     "percent_difference": 0.023661955862889945,
+     "observed_order": 1.0053918851103494,
+     "engine_flagged": false
+    },
+    "cfl-0.33": {
+     "completed": true,
+     "percent_difference": 0.02215060352613079,
+     "observed_order": 1.0195421636365134,
+     "engine_flagged": false
+    }
+   }
+  },
+  "A1F-010": {
+   "low": 1.4483357454820334,
+   "low_variant": "published",
+   "high": 1.528185809324823,
+   "high_variant": "cfl-0.2",
+   "published": 1.4483357454820334,
+   "variants": {
+    "published": {
+     "completed": true,
+     "percent_difference": 1.4483357454820334,
+     "observed_order": 0.5425975298469721,
+     "engine_flagged": false
+    },
+    "cfl-0.2": {
+     "completed": true,
+     "percent_difference": 1.528185809324823,
+     "observed_order": 0.5339366180937022,
+     "engine_flagged": false
+    },
+    "cfl-0.33": {
+     "completed": true,
+     "percent_difference": 1.4483357454820334,
+     "observed_order": 0.5425975298469721,
+     "engine_flagged": false
+    }
+   }
+  }
+ }
+}

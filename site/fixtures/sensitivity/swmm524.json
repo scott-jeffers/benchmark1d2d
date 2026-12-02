@@ -1,7 +1,7 @@
 {
  "model": "swmm524",
  "engine": "EPA SWMM 5.2.4 (swmm-toolkit 0.17.0)",
- "date": "2026-11-20",
+ "date": "2026-12-01",
  "script": "scripts/sensitivity_swmm.py",
  "variants": {
   "published": "As published (the harness's settings)",
