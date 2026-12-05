@@ -446,10 +446,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-010.hydronet-fvm.outputs.zip"
   },
   "hydronet-pinn": {
-   "bytes": 83548,
-   "date": "2026-11-28",
-   "run": 46135809153,
-   "sha256": "01b74ed6e55ca2a24886b40c9c6b618e60662dfd4ecb8979e6018742746779ca",
+   "bytes": 83551,
+   "date": "2026-12-05",
+   "run": 47511468647,
+   "sha256": "799df8def98ec59dc03b711c98bc399c9bdc99befba91ed82701e6509d9b4185",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-010.hydronet-pinn.outputs.zip"
   },
   "landlab": {
@@ -588,10 +588,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-011.hydronet-fvm.outputs.zip"
   },
   "hydronet-pinn": {
-   "bytes": 84713,
-   "date": "2026-11-28",
-   "run": 46135809153,
-   "sha256": "0a88b50518f2846435b277328c0ca2786c928ed08cf8b82b0367ba52cf5bf110",
+   "bytes": 84725,
+   "date": "2026-12-05",
+   "run": 47511468647,
+   "sha256": "9d76e9a82e697a0c3ddc85e75c5a1b9ce8b47dc7faae4846001b1401597aee5d",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-011.hydronet-pinn.outputs.zip"
   },
   "landlab": {
@@ -760,10 +760,10 @@
  },
  "A1F-040": {
   "anuga": {
-   "bytes": 24582,
-   "date": "2026-11-28",
-   "run": 46135809153,
-   "sha256": "b47efbd64f0408da536a6e003fe9a387217fcb17af4e1abcdc56fd763b6d8276",
+   "bytes": 24587,
+   "date": "2026-12-05",
+   "run": 47511468647,
+   "sha256": "8daaa9393c502d337bc0c0321df4b456e9c26d44c3f566d0240bf6f676addd38",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-040.anuga.outputs.zip"
   },
   "basilisk": {
@@ -867,10 +867,10 @@
  },
  "A1F-041": {
   "anuga": {
-   "bytes": 17865,
-   "date": "2026-11-28",
-   "run": 46135809153,
-   "sha256": "0478c97afd23754cda14d24f52d6a230dfa2177179fb64af7a6fbe798533dab6",
+   "bytes": 17874,
+   "date": "2026-12-05",
+   "run": 47511468647,
+   "sha256": "6fca9d41098215d992144b1ec29d9a3ba47a842c954de72b88314c4af5523b58",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-041.anuga.outputs.zip"
   },
   "basilisk": {
@@ -974,10 +974,10 @@
  },
  "A1F-042": {
   "anuga": {
-   "bytes": 22711,
-   "date": "2026-11-28",
-   "run": 46135809153,
-   "sha256": "c7eb68568b1867e12e354ab160480a9d673a239d1d61c6123137a73cd0d8e532",
+   "bytes": 22717,
+   "date": "2026-12-05",
+   "run": 47511468647,
+   "sha256": "0e9d801a447b02a3da3c4c961ebec73a8848a2839a95bf4857a5f0716779166d",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-042.anuga.outputs.zip"
   },
   "basilisk": {
@@ -1081,10 +1081,10 @@
  },
  "A1F-043": {
   "anuga": {
-   "bytes": 22002,
-   "date": "2026-11-28",
-   "run": 46135809153,
-   "sha256": "712132b43642d8d472024a1c2b4a0eeaa1be7007c51620abe27dbcfdc97e0e17",
+   "bytes": 22015,
+   "date": "2026-12-05",
+   "run": 47511468647,
+   "sha256": "9f5e5403c6c8cb37008a44a45103afa548c2739a24803ad48389d1b7bf149c70",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-043.anuga.outputs.zip"
   },
   "basilisk": {
@@ -1428,10 +1428,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA2.lisflood-acc.outputs.zip"
   },
   "lisflood-dg2": {
-   "bytes": 7267579,
-   "date": "2026-11-28",
-   "run": 46135809153,
-   "sha256": "b5cacddc364da36eb0759701b782b13feef4a2e523d52772cc240e9f5f49a0d0",
+   "bytes": 7267593,
+   "date": "2026-12-05",
+   "run": 47511468647,
+   "sha256": "5ad37628288b9bb6d70ce0b4e0d72baeb8ad7e8209df4271159c7f8ffc36bdde",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA2.lisflood-dg2.outputs.zip"
   },
   "lisflood-fv1": {
@@ -1442,10 +1442,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA2.lisflood-fv1.outputs.zip"
   },
   "telemac": {
-   "bytes": 32159734,
-   "date": "2026-11-28",
-   "run": 46135809153,
-   "sha256": "bb47e444843e51f7596bac8e7f0a819de5fdddfbcb882bbd8700ba0271d1b803",
+   "bytes": 32159740,
+   "date": "2026-12-05",
+   "run": 47511468647,
+   "sha256": "51a79f72eda4c4e7546b1caf1cbd492d47d2418d40649bd1a1fdfcfa8e0993f6",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA2.telemac.outputs.zip"
   }
  },
@@ -1488,10 +1488,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA5.lisflood-acc.outputs.zip"
   },
   "lisflood-dg2": {
-   "bytes": 6471367,
-   "date": "2026-11-28",
-   "run": 46135809153,
-   "sha256": "2a702880c692c717b39ab27f3d0c6c971c84f7fa192a9eb4a70e5c4dd69b9693",
+   "bytes": 6471438,
+   "date": "2026-12-05",
+   "run": 47511468647,
+   "sha256": "96c48608d5a46085b92fbb445217629ca67129bbd76832cb3b880b6352a80d40",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA5.lisflood-dg2.outputs.zip"
   },
   "lisflood-fv1": {
@@ -1502,10 +1502,10 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA5.lisflood-fv1.outputs.zip"
   },
   "telemac": {
-   "bytes": 2518134,
-   "date": "2026-11-28",
-   "run": 46135809153,
-   "sha256": "532c4709e549e866ffcde351b73190dd531fe1818d38019772773cf6781a635a",
+   "bytes": 2518137,
+   "date": "2026-12-05",
+   "run": 47511468647,
+   "sha256": "341da8c56a58085c59637fb9d7a2fb804d921b0ba8077de9db7ec08b6528c330",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA5.telemac.outputs.zip"
   }
  }
