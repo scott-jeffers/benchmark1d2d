@@ -1195,24 +1195,24 @@
  },
  "A1F-100": {
   "hydra-uds": {
-   "bytes": 896305,
-   "date": "2026-11-23",
-   "run": 45229046438,
-   "sha256": "9e600eaa202ff9f4c65d5d21ddba518c7912e555eca237449ff66f1660c956d8",
+   "bytes": 896308,
+   "date": "2026-12-06",
+   "run": 47646330365,
+   "sha256": "dbd07b090d5682a9650e3eeab73528a1d254c7c6a208f60b014ee10eb7683097",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-100.hydra-uds.outputs.zip"
   },
   "openswmm-dw": {
-   "bytes": 884106,
-   "date": "2026-11-23",
-   "run": 45229046438,
-   "sha256": "f0f42125f068a5de9a91aee339ca7e559a7b2721f35308ceb000e93798880960",
+   "bytes": 884108,
+   "date": "2026-12-06",
+   "run": 47646330365,
+   "sha256": "2b09ae5c7647ab2ee18f9533aa53aadf3f97700ab702e7c3b74683be364fc803",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-100.openswmm-dw.outputs.zip"
   },
   "swmm524": {
-   "bytes": 883881,
-   "date": "2026-11-23",
-   "run": 45229046438,
-   "sha256": "0fe744918568c3b256c7101c3296ae2332677026ab65c12ecb3ada504d360079",
+   "bytes": 883885,
+   "date": "2026-12-06",
+   "run": 47646330365,
+   "sha256": "c7ef3b9f431908b48fedb0580d64770a4f3162f5fb4f592be4e3bb4e627caa11",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-100.swmm524.outputs.zip"
   }
  },
