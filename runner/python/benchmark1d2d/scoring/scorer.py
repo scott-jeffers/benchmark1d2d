@@ -607,7 +607,10 @@ def _expected_state_value(manifest: dict[str, Any], state: dict[str, Any], df: p
             sub = sub[sub["element_type"].astype(str) == "account"] if "element_type" in sub.columns else sub
         elif "element_type" in sub.columns:
             sub = sub[sub["element_type"].astype(str) != "account"]
-        sub = sub.sort_values("t").drop_duplicates("t")
+        # a manhole is both a network node (h) and an exchange (Q): keep the rows that
+        # carry the variable, so the node's empty Q cannot shadow the exchange flow
+        sub = sub[sub[var].notna()] if var in sub.columns else sub
+        sub = sub.sort_values("t", kind="stable").drop_duplicates("t")
         if sub.empty:
             raise ValueError(f"results have no rows for element {state['element']!r}")
         t, v = sub["t"].to_numpy(dtype=float), sub[var].to_numpy(dtype=float)
