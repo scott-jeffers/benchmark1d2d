@@ -6,6 +6,6 @@ EXTRAN Manual Example 1: a branched sewer network with surcharge, three inflow h
 Nothing to build: run `inputs/network.inp` (EPA SWMM 5 format) as it is, with your engine's own defaults.
 
 ## Run
-The whole period in the file (8 hours), reporting every 15 minutes.
+The whole period in the file (8 hours), reporting every 30 seconds.
 
 Results stay in the file's own units (this file is in US units: feet and ft³/s).
