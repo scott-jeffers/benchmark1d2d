@@ -91,6 +91,11 @@ stays.
   * **inconclusive** otherwise.
 * Errors at round-off on every grid still fail, as now: such results are
   the reference itself.
+* The pairwise order of method 1 (the mean of the two finest pairwise
+  orders) is still computed and stored as `convergence_result.observed_order`,
+  and it is the number `benchmark1d2d score` prints. It is not the order the
+  verdict uses and the two can differ: on A2A-010, Inundate's printed order
+  was 0.745 and its fitted slope 0.95.
 
 **R4. Five grids per grid study.** With three grids the fit has one degree
 of freedom and t = 6.3; ANUGA's A1F-042 interval runs from −1.2 to 3.1.

@@ -26,6 +26,14 @@ finite-volume solver converges at order 1.02.
 - **2.0.0, October 2026** — a typo in `inputs/params.json` (the text gave the
   downstream depth as 0.742 m) corrected to 0.748 m, the depth the reference
   and every run use. No result changes.
+- **2.0.0, December 2026** — the outlet depth restated from 0.748 m to the
+  exact 0.748324 m in `inputs/params.json` and `SETUP.md` (issue #21). Rounded
+  to 0.748 m it leaves a fixed 0.32 mm error at the outlet that does not
+  shrink with the grid, so a solver that honoured the text could not show its
+  convergence order (Inundate: 0.745 at 0.748 m, 1.02 at the exact depth).
+  The reference and every run in this repository already used the exact
+  depth, `references.macdonald_2d.depth_profile(L)`, so no result changes and
+  the version stays 2.0.0, as for the October correction.
 
 ## Citation
 
