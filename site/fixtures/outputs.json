@@ -1,17 +1,17 @@
 {
  "A12-010": {
   "hecras": {
-   "bytes": 291335,
+   "bytes": 291746,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "015ee4fdfad46fa275062963b26268adcb748b93ebdd96ea8e2686967954598c",
+   "run": 48377941022,
+   "sha256": "7f4d2d538b3716b48cb3992582c4a9f73796139b9d13f06f8aa1a58a9911a27b",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A12-010.hecras.outputs.zip"
   },
   "hecras-pipes": {
-   "bytes": 285814,
+   "bytes": 286231,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "4cd283f1d4d54a41c0b150d8497dd2ee8efdfe303238bc2d50fc5bcca1ea30de",
+   "run": 48377941022,
+   "sha256": "61f11fa7867dd39c2cb63fcf722708ca9be9e6c512faa3a18c8e0bbd781514c2",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A12-010.hecras-pipes.outputs.zip"
   },
   "openswmm-2d": {
@@ -38,17 +38,17 @@
  },
  "A12-011": {
   "hecras": {
-   "bytes": 135484,
+   "bytes": 135651,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "2e14ae40563f67e3c2096bf9d94a70caa3ac6f61bf851a549c4a0ff877ba6063",
+   "run": 48377941022,
+   "sha256": "0deb5e7b53136fd925f9b9e590ea8903f999562a855e3222c4d9e612d8ebe977",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A12-011.hecras.outputs.zip"
   },
   "hecras-pipes": {
-   "bytes": 126464,
+   "bytes": 126629,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "37c00cd2d271da74dfce1ed022bcb832a32091e14c711ef95ea745b986903dcf",
+   "run": 48377941022,
+   "sha256": "0fc763b1b0fac090497506a379bbc7d7c8b4e1e06b0e0a16ad3057741521a7e4",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A12-011.hecras-pipes.outputs.zip"
   },
   "openswmm-2d": {
@@ -75,17 +75,17 @@
  },
  "A12-012": {
   "hecras": {
-   "bytes": 132294,
+   "bytes": 132403,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "9822287a67ab207df043c311471c591eb26df5a19c348df926e22729a0039cdf",
+   "run": 48377941022,
+   "sha256": "3da71ce945b6487a2c0e9f62bd8526c10428a4150fd7155b25e05682cbc218f5",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A12-012.hecras.outputs.zip"
   },
   "hecras-pipes": {
-   "bytes": 121404,
+   "bytes": 121517,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "6b68f579db65ab5eff60d9ee50922ac408dd1f45609ada0255195278ac4efe82",
+   "run": 48377941022,
+   "sha256": "4b072862f74f4717ac385c78355deb3ce98d758d225d4305d7819ccda1ceb920",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A12-012.hecras-pipes.outputs.zip"
   },
   "openswmm-2d": {
@@ -346,17 +346,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-001.basilisk.outputs.zip"
   },
   "hecras": {
-   "bytes": 343040,
+   "bytes": 342998,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "06a7d3a2011b76603a3d7045a6e74efddbb13c87ebe2594e3bb6df754d2a2d9d",
+   "run": 48377941022,
+   "sha256": "c1f155d06da827ecfd0ac1c83b2a1dc196b775b6dfdb2e759ef802f2c4b5f7ed",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-001.hecras.outputs.zip"
   },
   "hecras66": {
-   "bytes": 359553,
+   "bytes": 359575,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "1d2381dc8f302ef77d676d486cab80b221cbd41cf2cf4dd13dd614ff6c80245f",
+   "run": 48377941022,
+   "sha256": "2898a2943a0f5573408fc4bc3d9069279d918bd42700232d274026bda410696a",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-001.hecras66.outputs.zip"
   },
   "hydra-uds": {
@@ -488,17 +488,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-010.hecras-em.outputs.zip"
   },
   "hecras66": {
-   "bytes": 3139046,
+   "bytes": 3138037,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "178d1d636b3f0306675aa46b5da71b4b6da43473826c4fade1ba628671d428e5",
+   "run": 48377941022,
+   "sha256": "c7e1678165416a03c5151a00234c4eab120b97f85e5e09c16d31e3cff5cacba6",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-010.hecras66.outputs.zip"
   },
   "hecras66-em": {
-   "bytes": 4421951,
+   "bytes": 4421979,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "89fb85664e4b8d87a2662b5d5170a8ee618476552bf2a0a628668dd898258684",
+   "run": 48377941022,
+   "sha256": "b37a25f9aebe334e5801f4c593860e277bac5fe610ddd8a088b321e01ab06bfa",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-010.hecras66-em.outputs.zip"
   },
   "hydra-uds": {
@@ -644,17 +644,17 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-011.hecras-em.outputs.zip"
   },
   "hecras66": {
-   "bytes": 3383848,
+   "bytes": 3383885,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "f12d17625c09191fc40cf37049cac9dc8a1fe3054b65fd848f63edd688c291bd",
+   "run": 48377941022,
+   "sha256": "2894649b04b232483ff9cf9bb4d2e314476755ea36a5edae51e05b3f323a9e78",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-011.hecras66.outputs.zip"
   },
   "hecras66-em": {
-   "bytes": 5685178,
+   "bytes": 5685568,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "6bee81ef55fd5fd05eb46bfd5125e41ec0d204aa7d46402f372f6528d31ee6da",
+   "run": 48377941022,
+   "sha256": "78814e435ed2b82de10bec5b9d1a5e764ea8495c8c4c5369914fc497a9e2a127",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A1F-011.hecras66-em.outputs.zip"
   },
   "hydra-uds": {
@@ -1415,31 +1415,31 @@
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2A-010.basilisk.outputs.zip"
   },
   "hecras": {
-   "bytes": 4580968,
+   "bytes": 4581074,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "b8eef25944dc176ea1f5d894a61fc7410800fc09b9d082b867aaa3c260457688",
+   "run": 48377941022,
+   "sha256": "b32046a9181cc7165c4b81327350b05faf066c46d7caec139b67253b438fa5b4",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2A-010.hecras.outputs.zip"
   },
   "hecras-em": {
-   "bytes": 4639728,
+   "bytes": 4639654,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "96703fb42979ee8b4ff8eb0befe934bb35e094398fa752bc1e475b9d36063c32",
+   "run": 48377941022,
+   "sha256": "03de1f44248f3815b773dcb1ccc2355a25aa55cf861dc45d61a4505bcad87cdf",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2A-010.hecras-em.outputs.zip"
   },
   "hecras66": {
-   "bytes": 4490856,
+   "bytes": 4491905,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "26af5489c07e05924a9110167673b425b866aecdf01a3ea3c4c43640ef1aafe0",
+   "run": 48377941022,
+   "sha256": "4bcd20f0772c1306a99c445b0d959e39eb9c392039975de45098b4611afba91d",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2A-010.hecras66.outputs.zip"
   },
   "hecras66-em": {
-   "bytes": 4552337,
+   "bytes": 4549929,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "be40954a1aa5524ef58d6fa235afd6a65462e514347c32550ccf47ed1e4020cd",
+   "run": 48377941022,
+   "sha256": "96664c0fc82fd7373624aaea3b60d79e246cf7c7e710b779fd57b0448e463dff",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2A-010.hecras66-em.outputs.zip"
   },
   "landlab": {
@@ -1503,31 +1503,31 @@
  },
  "A2C-EA1": {
   "hecras": {
-   "bytes": 13429403,
+   "bytes": 13429360,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "812a7b649414f61a65574a4c8a30d65e17fe71a87293bed9d27e02412c166f89",
+   "run": 48377941022,
+   "sha256": "da193dba5e2da62aa991a91eda086a9847b2e70deba37d4d5c21ad88dc2a8d1b",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA1.hecras.outputs.zip"
   },
   "hecras-em": {
-   "bytes": 13444727,
+   "bytes": 13444773,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "73dbe71d3d04f3389b5aa590c8b35371631d851a6cf1d071526ef0752ae044c8",
+   "run": 48377941022,
+   "sha256": "648b159761a7dba0e2d92d45a1228f574e9aa83cf45862b02d79935d6f3cb160",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA1.hecras-em.outputs.zip"
   },
   "hecras66": {
-   "bytes": 13415404,
+   "bytes": 13404581,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "6733aa38ebf262d3c39ee4b25edf918b294deadbe34f168c1d87a5ee7787d130",
+   "run": 48377941022,
+   "sha256": "5e02babf54c58c3ad7f4993decf2675659091962bcafca0540dfcc46b9f3d675",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA1.hecras66.outputs.zip"
   },
   "hecras66-em": {
-   "bytes": 13451445,
+   "bytes": 13489695,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "e2b4ede57ac84d0d5a2c9b5e5da0d6fbfd8deae007644d66294680e58a7f20fd",
+   "run": 48377941022,
+   "sha256": "5cdd6e2b1b8bfe8489baf328b4a04abb1eb41c2322f667e7dfee8201770eceb6",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA1.hecras66-em.outputs.zip"
   },
   "lisflood-acc": {
@@ -1561,31 +1561,31 @@
  },
  "A2C-EA2": {
   "hecras": {
-   "bytes": 91546182,
+   "bytes": 91546050,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "da82cf6eaa146431b7c84ea81353fa5dbe42fb19065d63347d0872e8ca57ab14",
+   "run": 48377941022,
+   "sha256": "4b4644c9f28eafd04d6a86826e0a9289dca6c620993bc7e5df8b55aadff48ab7",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA2.hecras.outputs.zip"
   },
   "hecras-em": {
-   "bytes": 91597321,
+   "bytes": 91597173,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "1daf9be64187a2d466012673cd6f8ad38d29612b6704e221820c7fd05867cfd9",
+   "run": 48377941022,
+   "sha256": "2bd2b09b0e54a638b57002babc0778f94732abfda6ed738b57ea4cc97ee58428",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA2.hecras-em.outputs.zip"
   },
   "hecras66": {
-   "bytes": 91088404,
+   "bytes": 91095441,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "d2d22db73837e23b219eda5df36bb12e889a7256538f614819604dc08239a5d3",
+   "run": 48377941022,
+   "sha256": "5af1cf53f25c6f4b2afba850d192bef5022a2a37c960f3bde16fede8f7c9760b",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA2.hecras66.outputs.zip"
   },
   "hecras66-em": {
-   "bytes": 91116127,
+   "bytes": 91111876,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "baaad6292a163129c2f2cb540a061dc76f27237ab8319670b9b4a522ffede616",
+   "run": 48377941022,
+   "sha256": "a0bf4b62ef731a8d08b46b4210b17cdca11fd76383ca031b488a88941fe977c5",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA2.hecras66-em.outputs.zip"
   },
   "lisflood-acc": {
@@ -1619,31 +1619,31 @@
  },
  "A2C-EA4": {
   "hecras": {
-   "bytes": 5899969,
+   "bytes": 5899950,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "eadfd145f95acf5f6e7e82966ea5886b664a6b6b7e879589806245a50406d8ce",
+   "run": 48377941022,
+   "sha256": "b3c67b116979112d4cb4f366ff8a88460f928f49e7f98079d409ce817c9039f6",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA4.hecras.outputs.zip"
   },
   "hecras-em": {
-   "bytes": 5899369,
+   "bytes": 5899370,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "439f6d41af322ae6943bca07501bee8cd2191542b9cac5f4b7f912b48272e2cf",
+   "run": 48377941022,
+   "sha256": "f4d7c7edcb6bc173e46495904f3e07925db9614c50e4d50d514eb799005bce04",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA4.hecras-em.outputs.zip"
   },
   "hecras66": {
-   "bytes": 5889395,
+   "bytes": 5889413,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "e2f94139ec43ba8c73a3947f1de017bd4634f5bec0cf4a5c2bffa1e81e42f131",
+   "run": 48377941022,
+   "sha256": "f14562a6f46fd8b5690ec0f2a9c69a0a30154052633bb5b6b63f8568ae8f049e",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA4.hecras66.outputs.zip"
   },
   "hecras66-em": {
-   "bytes": 5889630,
+   "bytes": 5889471,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "fc50251835682196990e5f4850459f12960a1371ff378ad642bf47ad57f68eba",
+   "run": 48377941022,
+   "sha256": "6f335d60c05db0781251ac084291c7cb1dabb2b07e7173c024c64bb4eead8567",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA4.hecras66-em.outputs.zip"
   },
   "lisflood-acc": {
@@ -1677,31 +1677,31 @@
  },
  "A2C-EA5": {
   "hecras": {
-   "bytes": 8745065,
+   "bytes": 8744918,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "c0a09089f4d05b55792a6cf7875d7fbd02bbe10f702bb861f4b0e4fc88ca23b2",
+   "run": 48377941022,
+   "sha256": "1f97f323434439c26c7c939c978b1e329d9e6e9b48d73f10de73e26eda8c81e3",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA5.hecras.outputs.zip"
   },
   "hecras-em": {
-   "bytes": 8748198,
+   "bytes": 8748205,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "0d6c512e20b30e5cd2c3a591783ea77732ba065b32a1ec2496910718f24f4e4c",
+   "run": 48377941022,
+   "sha256": "257e07fc137d210f8d6e7ef9b092cacf9dbb3960eaf71cf813ad8e67fbe990f7",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA5.hecras-em.outputs.zip"
   },
   "hecras66": {
-   "bytes": 8299381,
+   "bytes": 8299337,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "1e1a26ee472c559752b6c88b399067c9a9330099bf3b0353e55e42f3e50ce9fa",
+   "run": 48377941022,
+   "sha256": "9b72719a9b0dbfdb5f09a050ecca75b53abc7db4d259939bf2b4703340c6031f",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA5.hecras66.outputs.zip"
   },
   "hecras66-em": {
-   "bytes": 8302119,
+   "bytes": 8302003,
    "date": "2026-12-09",
-   "run": 48368326142,
-   "sha256": "6f24da630a9845966f7429f4e00f7860b60df50a3cdd705a1c4945fa8cffc9e8",
+   "run": 48377941022,
+   "sha256": "9082a04d0b7944f9d890041ea37c597bf08c870980e3358aeb376f47ae6fa7f6",
    "url": "https://github.com/scott-jeffers/benchmark1d2d/releases/download/run-files/A2C-EA5.hecras66-em.outputs.zip"
   },
   "lisflood-acc": {
