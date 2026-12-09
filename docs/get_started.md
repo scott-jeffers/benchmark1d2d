@@ -53,6 +53,18 @@ benchmark1d2d score A1F-010 --results out/mine_dx1.25.parquet \
 A **pass** needs every gating criterion and, on verification cases, the
 convergence check. A **fail** on a verification case means the equations are
 not being solved to the stated tolerance: Track A can prove a solver wrong.
+
+The order the command prints (`convergence p=…`) and the order on the score
+card's verdict are two different estimates and can differ. The printed one is
+the mean of the two finest pairwise orders (`observed_order` in the card's
+`convergence_result`). The verdict uses the least-squares slope over every
+grid with its 90 % interval, and judges convergence *pass*, *fail* or
+*inconclusive* from that interval
+([scoring method 2](methodology/scoring_v2.md), R3). The verdict is the one
+the site shows. For example, Inundate on A2A-010 with the outlet rounded to
+0.748 m printed 0.745 while the fitted slope was 0.95, which was judged
+inconclusive.
+
 Steady closed-form cases (the pipe networks) have no grid to refine; their
 page says so.
 

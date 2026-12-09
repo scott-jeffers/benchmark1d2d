@@ -13,7 +13,7 @@ Any starting state; run until the flow is steady.
 
 ## Boundaries
 - Upstream (x = 0): a constant inflow of 2.0 m³/s.
-- Downstream (x = 1,000 m): a fixed depth of 0.748 m (water level = bed level there + 0.748 m).
+- Downstream (x = 1,000 m): a fixed depth of 0.748324 m (water level = bed level there + 0.748324 m), the exact depth there.
 
 ## Run
 One hour (3,600 s) of simulated time, on four grids: cells of 40, 20, 10 and 5 m.
