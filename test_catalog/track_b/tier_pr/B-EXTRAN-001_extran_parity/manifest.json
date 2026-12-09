@@ -1,7 +1,7 @@
 {
   "schema_version": "1.2.0",
   "test_id": "B-EXTRAN-001_extran_parity",
-  "case_version": "2.0.0",
+  "case_version": "3.0.0",
   "status": "candidate",
   "track": "B",
   "test_class": "parity",
@@ -47,14 +47,14 @@
       }
     ],
     "license": "Unlicense",
-    "adaptation_notes": "Unmodified model from HydroCouple openswmm.engine.benchmarks at commit 63eb8bc5b4e741c82195ed65c4d7d146b86da1cc (public-domain dedication)."
+    "adaptation_notes": "Model from HydroCouple openswmm.engine.benchmarks at commit 63eb8bc5b4e741c82195ed65c4d7d146b86da1cc (public-domain dedication), with one change: REPORT_STEP 00:15:00 is now 00:00:30 (case v3.0.0). Peak and conveyed volume are scored from the reported series, and at 15 minutes a surge of a few minutes in a junction or pipe falls between samples or dominates one, so the volume criterion measured surge timing rather than conveyance."
   },
   "inputs": [
     {
       "path": "inputs/network.inp",
       "role": "network",
       "format": "inp",
-      "sha256": "739391331b141c142b40e29f16289a3d56cd54315e748a3ca076a522b63c08be",
+      "sha256": "355ad45e651bde8a025083ad8f5f8a068b4b148693c08a70eb12c4dc7e835f56",
       "source": {
         "url": "https://raw.githubusercontent.com/HydroCouple/openswmm.engine.benchmarks/63eb8bc5b4e741c82195ed65c4d7d146b86da1cc/corpus/owa-extran/extran1/model.inp"
       }
@@ -70,7 +70,7 @@
   },
   "simulation": {
     "t_end": 28800,
-    "output_interval": 900,
+    "output_interval": 30,
     "required_outputs": [
       "h",
       "Q"
