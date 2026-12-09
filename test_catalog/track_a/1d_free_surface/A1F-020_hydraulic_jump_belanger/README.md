@@ -5,7 +5,7 @@
 On a horizontal frictionless bed, supercritical flow \(h_1 = 0.2\) m,
 \(Fr_1 = 2.5\) meets the sequent depth held downstream,
 
-$$\frac{h_2}{h_1} = \tfrac12\left(\sqrt{1 + 8Fr_1^2} - 1\right) = 3.05 .$$
+$$\frac{h_2}{h_1} = \tfrac12\left(\sqrt{1 + 8Fr_1^2} - 1\right) = 3.07 .$$
 
 The jump conserves mass and momentum and dissipates energy. Started from the
 exact step at \(x = 50\) m, it must stay there: on a frictionless bed its
