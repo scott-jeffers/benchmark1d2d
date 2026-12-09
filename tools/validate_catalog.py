@@ -23,6 +23,7 @@ import hashlib
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -126,8 +127,59 @@ def format_schema_error(err: ValidationError) -> str:
     return f"schema: {path}: {err.message}"
 
 
+# One answer per DOI per run: several manifests cite the same paper.
+_DOI_CACHE: dict[str, tuple[bool, str]] = {}
+_RETRY_STATUS = {429, 500, 502, 503, 504}
+_MAX_TRIES = 5
+_MIN_INTERVAL_S = 0.25        # keep well under Crossref's public-pool rate limit
+_last_request = [0.0]
+
+
+def _sleep(seconds: float) -> None:  # patched in tests
+    time.sleep(seconds)
+
+
+def _open(req: urllib.request.Request, timeout: float):
+    """urlopen with pacing, and retries with backoff on 429 and 5xx.
+
+    Retry-After is honoured (capped at 30 s). The last HTTPError is re-raised.
+    """
+    delay = 2.0
+    for attempt in range(1, _MAX_TRIES + 1):
+        wait = _last_request[0] + _MIN_INTERVAL_S - time.monotonic()
+        if wait > 0:
+            _sleep(wait)
+        _last_request[0] = time.monotonic()
+        try:
+            return urllib.request.urlopen(req, timeout=timeout)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in _RETRY_STATUS or attempt == _MAX_TRIES:
+                raise
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            try:
+                pause = min(float(retry_after), 30.0) if retry_after else delay
+            except ValueError:
+                pause = delay
+            _sleep(pause)
+            delay = min(delay * 2, 30.0)
+    raise RuntimeError("unreachable")
+
+
 def check_doi(doi: str, *, strict: bool) -> tuple[bool, str]:
-    """Return (ok, message). Network failures warn unless strict."""
+    """Return (ok, message). Network failures warn unless strict.
+
+    A DOI that Crossref and DataCite both answer 404 for fails. A DOI that could not
+    be checked because the registry kept rate-limiting or erroring after retries is
+    reported as unverified and does not fail the run: that is not evidence the DOI is
+    wrong, and failing on it made this check flip between runs of the same commit.
+    """
+    key = f"{doi.strip()}|{strict}"
+    if key not in _DOI_CACHE:
+        _DOI_CACHE[key] = _check_doi_uncached(doi, strict=strict)
+    return _DOI_CACHE[key]
+
+
+def _check_doi_uncached(doi: str, *, strict: bool) -> tuple[bool, str]:
     cleaned = doi.strip()
     if cleaned.lower().startswith("https://doi.org/"):
         cleaned = cleaned[len("https://doi.org/") :]
@@ -136,18 +188,21 @@ def check_doi(doi: str, *, strict: bool) -> tuple[bool, str]:
     url = CROSSREF_URL.format(doi=urllib.parse.quote(cleaned, safe="/"))
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with _open(req, timeout=15) as resp:
             status_code = getattr(resp, "status", None) or resp.getcode()
             if 200 <= int(status_code) < 300:
                 return True, f"DOI OK ({cleaned})"
             msg = f"Crossref returned HTTP {status_code} for DOI {cleaned}"
     except urllib.error.HTTPError as exc:
         msg = f"Crossref HTTP {exc.code} for DOI {cleaned}"
+        if exc.code in _RETRY_STATUS:
+            return True, (f"WARN: {msg} after {_MAX_TRIES} tries; DOI not verified "
+                          "this run (rate limit or registry error, not a bad DOI)")
         if exc.code == 404:
             # Datasets are usually registered with DataCite, not Crossref.
             dc = "https://api.datacite.org/dois/" + urllib.parse.quote(cleaned, safe="/")
             try:
-                with urllib.request.urlopen(urllib.request.Request(dc, headers={"User-Agent": USER_AGENT}), timeout=15) as resp:
+                with _open(urllib.request.Request(dc, headers={"User-Agent": USER_AGENT}), timeout=15) as resp:
                     if 200 <= int(getattr(resp, "status", None) or resp.getcode()) < 300:
                         return True, f"DOI OK via DataCite ({cleaned})"
             except Exception as exc2:  # noqa: BLE001
