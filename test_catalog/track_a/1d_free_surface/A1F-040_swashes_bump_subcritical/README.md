@@ -9,8 +9,8 @@ the Bernoulli head, so at every point the depth is the subcritical root of
 
 \[ \frac{q^2}{2 g h^2} + h + z = \frac{q^2}{2 g h_{out}^2} + h_{out}, \]
 
-found to \(10^{-14}\) m (`references/swashes.py`). The surface dips to
-1.71 m over the crest. The run starts from still water at 2 m and lasts
+found to \(10^{-14}\) m (`references/swashes.py`). The depth falls to
+1.71 m over the crest, where the bed is 0.2 m high, so the surface dips to 1.91 m. The run starts from still water at 2 m and lasts
 300 s.
 
 ## What it checks
