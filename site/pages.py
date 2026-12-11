@@ -1141,7 +1141,8 @@ def test_card(m: dict, runs: dict, up: str = "", status_text: str | None = None)
         score = '<div class="tc-score">Not run yet</div>'
     return (f'<a class="card test-card" href="{up}tests/{sid}.html" data-group="{st["group"]}">{tile_svg(sid)}'
             f'<div class="body"><div class="tc-kick"><span>{esc(GROUPS.get(st["group"], ""))}</span><span>{esc(sid)}</span></div>'
-            f'<h3>{esc(st["name"])}</h3><p>{esc(st["question"])}</p>{score}</div></a>')
+            + (f'<div class="tc-proved" title="{esc(PROOF_TITLE)}">Reference proved in Lean</div>' if sid in proofs()[1] else "")
+            + f'<h3>{esc(st["name"])}</h3><p>{esc(st["question"])}</p>{score}</div></a>')
 
 
 def _short_need(text: str) -> str:
@@ -1377,6 +1378,49 @@ def _need(m: dict) -> str:
 # ── case pages ──────────────────────────────────────────────────────────────
 
 
+_PROOFS: tuple[dict, dict] | None = None
+
+
+def proofs() -> tuple[dict, dict]:
+    """(registry, short id -> entry) for the FloodLean proofs; entries only while its Tier A run passed."""
+    global _PROOFS
+    if _PROOFS is None:
+        from benchmark1d2d.catalog import formal_proofs
+        data = formal_proofs.load(H.ROOT) or {}
+        _PROOFS = (data, formal_proofs.badges(data))
+    return _PROOFS
+
+
+PROOF_TITLE = ("The exact reference solution of this test is machine-checked in Lean 4 (FloodLean, L1, exact arithmetic). "
+               "It is a statement about the reference, not about any model's result.")
+
+
+def proof_tag(sid: str) -> str:
+    e = proofs()[1].get(sid)
+    if not e:
+        return ""
+    return (f'<a class="tag proved" href="{esc(e["url"])}" title="{esc(PROOF_TITLE)}">'
+            f'Reference proved in Lean · {e["theorems"]} theorem{"s" if e["theorems"] != 1 else ""}</a>')
+
+
+def proof_note(sid: str) -> str:
+    """The paragraph under 'Reference' on a test page."""
+    from benchmark1d2d.catalog import formal_proofs
+    data, by = proofs()
+    e = by.get(sid)
+    if not e:
+        return ""
+    fl = data["floodlean"]
+    shared = (f" The same {e['theorems']} theorems cover {esc(', '.join(e['shared_with']))}." if e.get("shared_with") else "")
+    return (f'<p class="callout proved"><b>Reference proved (L1, exact arithmetic).</b> '
+            f'{e["theorems"]} Lean 4 theorems ({esc(e["labels"])}) in <a href="{esc(e["url"])}">FloodLean <code>{esc(e["module"])}</code></a> '
+            f'show that {esc(e["proves"])}.{shared} '
+            f'They were checked by FloodLean\'s <a href="{esc(fl["tier_a"]["job_url"])}">Tier A verification run</a> at commit '
+            f'<code>{esc(fl["commit"][:12])}</code>. This is about the reference solution only: it says nothing about any model\'s result. '
+            f'<a href="{esc(formal_proofs.statements_url(data))}">All statements</a> · '
+            f'<a href="{esc(formal_proofs.limits_url(data))}">what is not proved</a>.</p>')
+
+
 def _tags(m: dict) -> str:
     kind = (m.get("reference") or {}).get("kind")
     first = {"analytic": ("Exact answer known", "blue"), "measured": ("Measured in a lab or the field", "blue"),
@@ -1386,7 +1430,7 @@ def _tags(m: dict) -> str:
     flow = m["physics"]["flow_type"].replace("_", " ")
     status = {"frozen": "Frozen: inputs and answer fixed", "candidate": "Candidate", "draft": "Draft: needs data"}.get(m["status"], m["status"])
     return (f'<span class="tag {first[1]}">{esc(first[0])}</span><span class="tag">{esc(dim)} · {esc(flow)}</span>'
-            f'<span class="tag">{esc(status)}</span>')
+            f'<span class="tag">{esc(status)}</span>{proof_tag(sid_of(m["test_id"]))}')
 
 
 def _source_short(m: dict) -> str:
@@ -2030,7 +2074,7 @@ def case_page(m: dict, runs: dict, exact: dict | None, profiles: dict, legacy_fi
     <h3>Checks and why each limit was chosen</h3>
     {H.criteria_table(m, None)}
     {xb}
-    <h3>Reference</h3><p>{ref_desc}</p>{states}
+    <h3>Reference</h3><p>{ref_desc}</p>{proof_note(sid)}{states}
     {legacy}
     <h3>Promotion checklist</h3>
     <p class="small">Only frozen tests have fixed inputs and answers. This list is computed from the manifest and the published score cards; the rules are in the <a href="../method.html">method</a>.</p>

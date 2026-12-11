@@ -35,6 +35,7 @@ from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "runner" / "python"))
 from benchmark1d2d.evidence import EVIDENCE_OF_CLASS  # noqa: E402
+from benchmark1d2d.catalog import formal_proofs  # noqa: E402
 from jsonschema.exceptions import SchemaError, ValidationError
 
 PLACEHOLDER_SHA256 = (
@@ -375,6 +376,37 @@ def validate_catalog_case(
     )
 
 
+def validate_formal_proofs(root: Path, manifests: list[Path]) -> CheckResult:
+    """test_catalog/formal_proofs.json: the FloodLean proofs behind the 'Reference proved' badge."""
+    r = CheckResult(label=str(formal_proofs.REGISTRY), ok=True)
+    try:
+        data = formal_proofs.load(root)
+    except (OSError, json.JSONDecodeError) as exc:
+        r.fail(f"cannot load: {exc}")
+        return r
+    if data is None:
+        r.warn("not present; no case shows a proof badge")
+        return r
+    case_ids: dict[str, str] = {}
+    for path in manifests:
+        try:
+            m = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue  # reported by the manifest check
+        case_ids[str(m.get("test_id", "")).split("_")[0]] = str((m.get("reference") or {}).get("kind"))
+    errors, warnings = formal_proofs.validate(data, case_ids)
+    for e in errors:
+        r.fail(e)
+    for w in warnings:
+        r.warn(w)
+    if r.ok:
+        r.messages.append(
+            f"{len(data['cases'])} cases, {formal_proofs.total_theorems(data)} theorems, "
+            f"FloodLean {data['floodlean']['commit'][:12]}, Tier A {data['floodlean']['tier_a']['conclusion']}"
+        )
+    return r
+
+
 def run_self_test(
     root: Path,
     *,
@@ -523,6 +555,8 @@ def main(argv: Iterable[str] | None = None) -> int:
                 check_doi_flag=args.check_doi,
             )
         )
+
+    results.append(validate_formal_proofs(root, manifests))
 
     if args.self_test:
         results.extend(

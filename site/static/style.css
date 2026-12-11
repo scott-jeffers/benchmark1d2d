@@ -1102,3 +1102,9 @@ details.model-card { min-width: 0; overflow-wrap: anywhere; }
   .rs-chev { grid-column: 3; grid-row: 1; }
   .rd { grid-template-columns: minmax(0, 1fr); padding: 14px; }
 }
+
+/* FloodLean 'Reference proved' badge: about the reference solution, so not the pass/fail colours */
+.tag.proved { background: color-mix(in srgb, var(--violet) 14%, transparent); color: var(--violet); text-decoration: none; }
+.tag.proved:hover { text-decoration: underline; }
+.callout.proved { border-color: color-mix(in srgb, var(--violet) 40%, transparent); }
+.test-card .tc-proved { font-size: 12px; font-weight: 600; color: var(--violet); margin-top: 4px; }
