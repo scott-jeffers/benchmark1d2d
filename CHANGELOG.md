@@ -5,6 +5,11 @@ Suite releases are independent of schema semver (`schemas/v1`).
 
 ## [Unreleased]
 
+- **"Reference proved in Lean" badge on 13 tests** (#19). The exact reference solutions of A1F-001, A1F-010, A1F-011, A1F-020, A1F-040 to A1F-043, A2A-001 and A1D-001 to A1D-004 have 63 machine-checked Lean 4 theorems in [FloodLean](https://github.com/gpt-cmdr/floodlean/tree/f9fd3e16d2bce1167116a25307c5c14f7ac06a6e/domains/benchmark1d2d) (`L1`, exact arithmetic).
+    - **Shown only while FloodLean's Tier A verification run for the pinned commit has passed.** `test_catalog/formal_proofs.json` pins the commit and the run; set its conclusion to anything but `success` and every badge disappears.
+    - **About the reference only:** the badge and its note say what the theorems prove about the exact solution, link to the Lean file at that commit and to what is not proved, and say nothing about any model's result.
+    - `tools/validate_catalog.py` checks the file: full commit SHA, Actions run links, only existing tests with analytic references, no duplicates.
+
 - **B-EXTRAN-001 v3.0.0: reported every 30 seconds instead of every 15 minutes.**
     - **Why:** peak depth and conveyed volume are scored from the reported series. At 15 minutes, a surge that lasts a few minutes in a junction or pipe either falls between samples or dominates one, so the volume criterion measured when a surge arrived rather than how much water each link carried.
     - **Example:** one engine within 0.71 % of EPA SWMM 5.2.4 on every link's 30 s volume scored −7.8 % at 15 minutes, because one sample fell inside a junction surge it reached 4 minutes early.

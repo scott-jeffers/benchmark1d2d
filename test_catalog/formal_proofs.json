@@ -1,0 +1,33 @@
+{
+  "schema": "benchmark1d2d/formal_proofs/1",
+  "about": "Cases whose exact reference solution has machine-checked Lean 4 theorems in FloodLean. A case page shows the 'Reference proved' badge only while tier_a.conclusion is 'success' for the pinned commit. The badge is about the reference solution, never about any solver's result.",
+  "floodlean": {
+    "repository": "https://github.com/gpt-cmdr/floodlean",
+    "domain": "domains/benchmark1d2d",
+    "commit": "f9fd3e16d2bce1167116a25307c5c14f7ac06a6e",
+    "pull_request": 2,
+    "claim_level": "L1",
+    "tier_a": {
+      "workflow": ".github/workflows/verify-domain.yml",
+      "run_url": "https://github.com/gpt-cmdr/floodlean/actions/runs/48573271890",
+      "job_url": "https://github.com/gpt-cmdr/floodlean/actions/runs/48573271890/job/149246926246",
+      "conclusion": "success",
+      "checked": "2026-12-11"
+    }
+  },
+  "cases": [
+    {"case": "A1F-020", "module": "A1F020_Belanger", "theorems": 9, "labels": "B1–B9", "proves": "the sequent depth conserves momentum, dissipates energy, gives subcritical outflow, and is the only other positive depth with that momentum"},
+    {"case": "A1F-010", "module": "A1F010_Ritter", "theorems": 9, "labels": "R1–R9", "proves": "the Ritter fan satisfies mass and momentum exactly, and the front position and 5 % volume front used for scoring are bounded"},
+    {"case": "A1F-011", "module": "A1F011_Stoker", "theorems": 6, "labels": "K1–K6", "proves": "the shock meets Rankine–Hugoniot and Lax conditions, and the star-depth equation the reference solves has exactly one root in its bracket"},
+    {"case": "A1F-040", "module": "A1F04x_Swashes", "theorems": 10, "labels": "W1–W10", "shared_with": ["A1F-041", "A1F-042", "A1F-043"], "proves": "each Bernoulli root bracket in the reference holds exactly one root; the flow stays subcritical over the bump and the crest depth is bounded"},
+    {"case": "A1F-041", "module": "A1F04x_Swashes", "theorems": 10, "labels": "W1–W10", "shared_with": ["A1F-040", "A1F-042", "A1F-043"], "proves": "each Bernoulli root bracket in the reference holds exactly one root, and the flow is critical exactly at the crest"},
+    {"case": "A1F-042", "module": "A1F04x_Swashes", "theorems": 10, "labels": "W1–W10", "shared_with": ["A1F-040", "A1F-041", "A1F-043"], "proves": "each Bernoulli root bracket in the reference holds exactly one root; the shock position itself is a numerical root and is not bounded"},
+    {"case": "A1F-043", "module": "A1F04x_Swashes", "theorems": 10, "labels": "W1–W10", "shared_with": ["A1F-040", "A1F-041", "A1F-042"], "proves": "the bump stands out of the lake at rest exactly on (10 − √2, 10 + √2)"},
+    {"case": "A2A-001", "module": "A2A001_Thacker", "theorems": 8, "labels": "H1–H8", "proves": "the v2 solution satisfies 2D mass and both momentum equations everywhere it is wet, and is periodic; the v1 formula breaks mass conservation"},
+    {"case": "A1F-001", "module": "A1F001_MacDonald", "theorems": 6, "labels": "M1–M6", "proves": "the manufactured depth satisfies steady momentum with Manning friction exactly, and any other Manning n breaks it"},
+    {"case": "A1D-001", "module": "A1D001_CircularPipe", "theorems": 4, "labels": "C1–C4", "proves": "Manning flow rises with depth up to (2 + √3)D/4, so each case flow has exactly one normal depth there"},
+    {"case": "A1D-002", "module": "A1D002_Surcharge", "theorems": 3, "labels": "G1–G3", "proves": "the full-pipe friction fall is Manning's law, and the grade line stays at or above every crown"},
+    {"case": "A1D-003", "module": "A1D003_Storage", "theorems": 5, "labels": "T1–T5", "proves": "the closed-form drain-down satisfies storage continuity exactly, and the 300 s depth and outflow are bounded"},
+    {"case": "A1D-004", "module": "A1D004_Pump", "theorems": 3, "labels": "U1–U3", "proves": "the pump passes the inflow at exactly one well depth, 8/7 m, and the exponential approach to it solves continuity exactly"}
+  ]
+}
