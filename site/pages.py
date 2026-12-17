@@ -834,7 +834,7 @@ def solver_page(key: str, manifests: list[dict], runs: dict) -> str:
     """One model: every test it ran, with the checks and the notes."""
     s = SOLVER[key]
     mine = [(m, runs[m["test_id"]][key]) for m in manifests if key in (runs.get(m["test_id"]) or {})]
-    standing = f'Ran <b>{len(mine)}</b> test{"s" if len(mine) != 1 else ""}. <a href="../profiles.html#p-{esc(key)}">Its evidence profile →</a>'
+    standing = f'Ran <b>{len(mine)}</b> test{"s" if len(mine) != 1 else ""}. <a href="../profiles.html#p-{esc(key)}">Its evidence profile</a>'
     walls = sorted(w for w in (((c_.get("run") or {}).get("wall_seconds")) for _, c_ in mine) if isinstance(w, (int, float)))
     if len(walls) >= 3:
         p90 = walls[min(len(walls) - 1, int(round(0.9 * (len(walls) - 1))))]
@@ -849,7 +849,7 @@ def solver_page(key: str, manifests: list[dict], runs: dict) -> str:
         rows.append(f'<tr><td><a href="../tests/{sid}.html#m-{key}"><b>{esc(story(m)["name"])}</b></a><div class="muted small">{esc(sid)}</div></td>'
                     f'<td>{score_pill(c)}<div class="muted small">{esc(evidence_kinds.EVIDENCE[evidence_kinds.evidence_of(m)]["name"])}</div></td><td class="small">{esc(checks)}{("<p class=note>" + esc(note) + "</p>") if note else ""}</td></tr>')
     doc = SOLVER_DOCS.get(key)
-    doc_link = f'<p><a href="{REPO_URL}/blob/master/docs/{doc}">How it is run, and what was found →</a></p>' if doc else ""
+    doc_link = f'<p><a href="{REPO_URL}/blob/master/docs/{doc}">How it is run, and what was found</a></p>' if doc else ""
     body = f"""<div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../solvers.html">Models</a> / {esc(s['name'])}</nav>
 <section class="page-head">
@@ -857,7 +857,7 @@ def solver_page(key: str, manifests: list[dict], runs: dict) -> str:
   <p class="lede">{esc(s['what'])}.</p>
   <p class="muted">{esc(KIND_WORDS.get(s['kind'], ''))} {standing} Score cards from: {esc(', '.join(versions))}.</p>
   {doc_link}
-  <p><a href="../compare.html?a={esc(key)}">Put {esc(s['name'])} beside another model →</a></p>
+  <p><a href="../compare.html?a={esc(key)}">Put {esc(s['name'])} beside another model</a></p>
 </section>
 {config_block(key)}
 <section class="section"><h2>Every result</h2><div class="table-scroll"><table class="data"><thead><tr><th>Test</th><th>Difference, kind of evidence</th><th>Checks</th></tr></thead>
@@ -942,7 +942,7 @@ def solvers_index(manifests: list[dict], runs: dict) -> str:
                        f'<span class="muted">{esc(SOLVER[k]["sub"])}</span></a> {tier_badge(k)} — {n} test{"s" if n != 1 else ""}</li>')
         out.append(f'<section class="section"><h2>{title}</h2><p class="muted">{esc(KIND_WORDS[kind])}</p><ul class="waitlist">{"".join(lis)}</ul></section>')
     body = f"""<div class="wrap"><section class="page-head"><h1>Models</h1>
-<p class="lede">Every model run on the benchmark, with how it was set up and all of its results on one page. <a href="profiles.html">Evidence profiles →</a> · <a href="compare.html">Two models side by side →</a></p></section>{''.join(out)}</div>"""
+<p class="lede">Every model run on the benchmark, with how it was set up and all of its results on one page. <a href="profiles.html">Evidence profiles</a> · <a href="compare.html">Two models side by side</a></p></section>{''.join(out)}</div>"""
     return layout("Models", body, "solvers.html", description="Every model scored on the benchmark.")
 
 
@@ -1305,7 +1305,7 @@ def results_page(manifests: list[dict], runs: dict, parity, census) -> str:
   <p class="muted">Other SWMM engines compared with EPA SWMM 5.2.4 on {n_models} models from the HydroCouple collection, node by node and pipe by pipe.</p>
   {''.join(bars_html)}
   <div class="keyrow">{key}</div>
-  <p style="margin:16px 0 0">Biggest differences are in pump models, green roofs and groundwater: real changes between engines, not noise. <a href="corpus.html#parity">See the corpus →</a></p>
+  <p style="margin:16px 0 0">Biggest differences are in pump models, green roofs and groundwater: real changes between engines, not noise. <a href="corpus.html#parity">See the corpus</a></p>
 </div>"""
     wait = ""  # the tests waiting on data have their own section under the gallery (in_preparation)
     prod_list = ", ".join(SOLVER[k]["name"] + (" " + SOLVER[k]["sub"].split("·")[-1].strip() if k.startswith("lisflood") else "") for k in cols if SOLVER[k]["kind"] == "production")
@@ -1318,19 +1318,19 @@ def results_page(manifests: list[dict], runs: dict, parity, census) -> str:
   <h2 style="font-size:22px">Submitted results</h2>
   <p class="muted">Run by the solver's developer or user and submitted as results files; the suite scores them with the same scorer as every other run.</p>
   <ul class="waitlist">{items}</ul>
-  <p style="margin:12px 0 0"><a href="{REPO_URL}/blob/master/docs/submitting.md">Submit yours →</a></p>
+  <p style="margin:12px 0 0"><a href="{REPO_URL}/blob/master/docs/submitting.md">Submit yours</a></p>
 </div>"""
     else:
         submitted = f"""<div class="card" style="flex:1 1 340px;min-width:0">
   <h2 style="font-size:22px">Submitted results</h2>
   <p class="muted">None yet. Commercial codes the suite cannot run itself (TUFLOW, MIKE, InfoWorks ICM, Flood Modeller and others) can be run by their developers or users, who submit the results files; the suite scores them with the same limits as everything here.</p>
-  <p style="margin:12px 0 0"><a href="{REPO_URL}/blob/master/docs/submitting.md">How to submit results →</a></p>
+  <p style="margin:12px 0 0"><a href="{REPO_URL}/blob/master/docs/submitting.md">How to submit results</a></p>
 </div>"""
     body = f"""
 <div class="wrap">
 <section class="page-head">
   <h1>Tests and results</h1>
-  <p class="lede">Every model runs the same inputs. Each result shows its percent difference from the right answer, the kind of evidence behind that answer, and how the model was set up. <a href="profiles.html">Evidence profiles by model →</a></p>
+  <p class="lede">Every model runs the same inputs. Each result shows its percent difference from the right answer, the kind of evidence behind that answer, and how the model was set up. <a href="profiles.html">Evidence profiles by model</a></p>
 </section>
 <div class="filters" role="group" aria-label="Filter tests">{filters}
   <div class="view-toggle" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true">Cards</button><button type="button" data-view="table" aria-pressed="false">Table</button></div>
@@ -1356,7 +1356,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function render(id){var c=data[id];if(!c)return;var h='<div class="kicker">Selected result</div><div class="title">'+esc(c.test)+'</div><div class="solver">'+esc(c.solver)+'</div>'+
 ('<span class="score '+c.cls+'">'+esc(c.label)+'</span> <span class="tier">'+esc(c.tier||'')+'</span>')+'<ul class="checks">';
 c.checks.forEach(function(k){var sy={m:'•',info:'·'}[k.state]||'•',al={m:'counted',info:'reported only'}[k.state]||'';h+='<li><span class="'+k.state+'" aria-label="'+al+'">'+sy+'</span><span><b>'+esc(k.label)+':</b> '+esc(k.value)+' <span class="muted">('+esc(k.limit)+')</span></span></li>';});
-h+='</ul>'+(c.note?'<p class="small">'+esc(c.note)+'</p>':'')+'<a href="tests/'+esc(c.sid)+'.html#m-'+esc(id.split('|')[1])+'" style="font-weight:600">Open the test →</a>'+
+h+='</ul>'+(c.note?'<p class="small">'+esc(c.note)+'</p>':'')+'<a href="tests/'+esc(c.sid)+'.html#m-'+esc(id.split('|')[1])+'" style="font-weight:600">Open the test</a>'+
 %LEGEND%;
 panel.innerHTML=h;var rc=panel.getBoundingClientRect();if(rc.top<60||rc.top>innerHeight-80)panel.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.cellbtn').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.cell===id?'true':'false');});}
 document.querySelectorAll('.cellbtn').forEach(function(b){b.addEventListener('click',function(){render(b.dataset.cell);try{history.replaceState(null,'','#cell='+encodeURIComponent(b.dataset.cell));}catch(e){}});});
@@ -1390,7 +1390,7 @@ def _panel_html(c: dict | None) -> str:
     return (f'<div class="kicker">Selected result</div><div class="title">{esc(c["test"])}</div><div class="solver">{esc(c["solver"])}</div>'
             f'<span class="score {c["cls"]}">{esc(c["label"])}</span> <span class="tier">{esc(c["tier"])}</span>'
             f'<ul class="checks">{checks}</ul>' + (f'<p class="small">{esc(c["note"])}</p>' if c["note"] else "")
-            + f'<a href="tests/{esc(c["sid"])}.html" style="font-weight:600">Open the test →</a>' + SCORE_LEGEND)
+            + f'<a href="tests/{esc(c["sid"])}.html" style="font-weight:600">Open the test</a>' + SCORE_LEGEND)
 
 
 def _need(m: dict) -> str:
@@ -1499,14 +1499,29 @@ def compare_chart(m: dict, runs: dict, exact: dict | None, profiles: dict) -> tu
                 front=sid == "A1F-010" and bool(fronts), front_exact=front_exact, dam=(1000 if sid == "A1F-010" else 0 if sid == "A1F-011" else None))
     front_limit = next((float(c["threshold"]["value"]) for c in m["scoring"]["criteria"] if c.get("metric") == "volume_front_error"), None)
     data["front_limit"] = front_limit
-    toggles = '<button type="button" class="pill" data-series="exact" aria-pressed="true"><span class="sw" style="background:var(--water)"></span>Exact answer</button>' if exact else ""
+    on_btns = '<button type="button" class="pill" data-series="exact" aria-pressed="true"><span class="sw" style="background:var(--water)"></span>Exact answer</button>' if exact else ""
+    off_btns = ""
     for s in series:
         sw = f'<span class="sw dot" style="color:{s["color"]}"></span>' if s["dots"] else f'<span class="sw" style="background:{s["color"]}"></span>'
-        on = "false" if (s["key"] == "lisflood-acc" and len(series) > 1) or s.get("hidden") else "true"
-        toggles += f'<button type="button" class="pill" data-series="{s["key"]}" aria-pressed="{on}">{sw}{esc(s["label"])}</button>'
+        on = not ((s["key"] == "lisflood-acc" and len(series) > 1) or s.get("hidden"))
+        b = f'<button type="button" class="pill" data-series="{s["key"]}" aria-pressed="{"true" if on else "false"}">{sw}{esc(s["label"])}</button>'
+        if on:
+            on_btns += b
+        else:
+            off_btns += b
     hid = [x["label"] for x in series if x.get("hidden")]
-    hidden_note = (f'<p class="small" style="margin:0 0 8px">Hidden at first because they are far off the exact answer: {esc(", ".join(hid))}. '
-                   'Click a name to show it.</p>' if hid else "")
+    n_off = off_btns.count("<button")
+
+    def series_key(label: str) -> str:
+        """The legend under a chart: the curves drawn now, then the rest folded away (the test leads, not the models)."""
+        more = ""
+        if n_off:
+            why = " Some are hidden because they are far off the exact answer." if hid else ""
+            more = (f'<details class="more-series"><summary>Show {n_off} more model{"s" if n_off != 1 else ""}</summary>'
+                    f'<p class="small muted">Select a name to draw it.{why}</p>'
+                    f'<div class="toggles" role="group" aria-label="More models">{off_btns}</div></details>')
+        return f'<div class="series-key"><div class="toggles" role="group" aria-label="{label}">{on_btns}</div>{more}</div>'
+
     replay = bool(exact and exact.get("frames"))
     t_end = float(m["simulation"]["t_end"])
     controls = ""
@@ -1519,10 +1534,10 @@ def compare_chart(m: dict, runs: dict, exact: dict | None, profiles: dict) -> tu
     elif series:
         controls = '<div class="controls"><div class="readout"></div></div>'
     html_ = f"""<section class="replay" aria-label="Exact answer and model results">
-  <div class="replay-top"><div class="toggles" role="group" aria-label="Show on the chart">{toggles}</div><div class="tlabel" aria-live="polite"></div></div>
-  {hidden_note}
+  <div class="replay-top"><h3 class="h3">{"The exact answer, with the models drawn on it" if exact else "The models"}</h3><div class="tlabel" aria-live="polite"></div></div>
   <svg class="chart" viewBox="0 0 1000 380" role="img" aria-label="{esc(spec['y'])} against {esc(spec['x'].lower())}: exact answer and model results"></svg>
   {controls}
+  {series_key("Show on the chart")}
   {_data_script(data)}
 </section>"""
     if front_exact is not None and fronts:
@@ -1536,9 +1551,9 @@ def compare_chart(m: dict, runs: dict, exact: dict | None, profiles: dict) -> tu
         html_ += f"""<section class="replay" aria-label="Close-up of the flood front">
   <h3 class="h3">Close-up of the front</h3>
   <p class="small muted" style="margin:0 0 8px">The last stretch of the flood, 15 times taller. The dashed line is the exact front (where the last 5 % of the released water begins), the shaded band the {nice(front_limit or 0, 2)} m allowed, and each triangle a model's front.</p>
-  <div class="replay-top"><div class="toggles" role="group" aria-label="Show on the close-up">{toggles}</div></div>
   <svg class="chart" viewBox="0 0 1000 380" role="img" aria-label="Close-up of the flood front: exact answer and model results"></svg>
   <div class="controls"><div class="readout"></div></div>
+  {series_key("Show on the close-up")}
   {_data_script(close)}
 </section>"""
     return html_, ""
@@ -1707,9 +1722,9 @@ def network_charts(m: dict, runs: dict, charts: list | None) -> str:
         out.append(f"""<section class="replay" aria-label="{esc(ch['title'])}">
   <h3>{esc(ch['title'])}</h3>
   {f'<p class="chart-note">{esc(ch["note"])}</p>' if ch.get("note") else ''}
-  <div class="replay-top"><div class="toggles" role="group" aria-label="Show on the chart">{toggles}</div></div>
   <svg class="chart" viewBox="0 0 1000 380" role="img" aria-label="{esc(ch['title'])}: {esc(ch['ylabel'])} against {esc(ch['xlabel'].lower())}"></svg>
-  <div class="controls"><div class="readout">Point at the chart to read every model's value; click a name to hide or show it.</div></div>
+  <div class="controls"><div class="readout">Point at the chart to read every model's value; select a name to hide or show it.</div></div>
+  <div class="series-key"><div class="toggles" role="group" aria-label="Show on the chart">{toggles}</div></div>
   {_data_script(data)}
 </section>""")
     return "".join(out)
@@ -1785,7 +1800,7 @@ def model_file_card(m: dict) -> str:
     <p>{what}</p>
     <div class="btns">
       <a class="btn primary" href="../{esc(nv['inp'])}" download>Download {esc(nv['inp_name'])} <span class="nv-kb">{(f"{nv['bytes'] / 1048576:.1f} MB") if nv['bytes'] >= 1048576 else f"{max(1, round(nv['bytes'] / 1024))} KB"}</span></a>
-      <a class="btn ghost" href="#see">Open it on the map ↓</a>
+      <a class="btn ghost" href="#see">Open it on the map</a>
     </div>
     <p class="small muted" style="margin-top:12px">On the map: click any element to see its line in the file and every engine's result there over time{", or colour the network by how far each engine is from the reference" if sid.startswith("B-") else ""}.</p>
   </div>
@@ -1838,8 +1853,10 @@ def setup_spec(m: dict) -> dict | None:
             "sections": [(words.get(t, t), H.md("\n".join(b).strip(), source=f)) for t, b in sections if "".join(b).strip()]}
 
 
-def test_section(m: dict, sid: str, st: dict) -> str:
-    """The test itself: what it is, why it matters, how to set it up, what is checked and against what."""
+def test_section(m: dict, sid: str, st: dict, result_line: str = "") -> str:
+    """The test itself, first on the page: its sketch, what it is, why it matters, how to set it up, what is checked and against what.
+
+    ``result_line`` is a one-line pointer to the results further down: they are the second note, the test is the first."""
     spec = setup_spec(m)
     kind = (m.get("reference") or {}).get("kind")
     truth = {"analytic": "An exact mathematical solution", "exact_states": "Exact end states, from conservation of water",
@@ -1866,6 +1883,7 @@ def test_section(m: dict, sid: str, st: dict) -> str:
   <h2>The test</h2>
   <div class="td-grid">
     <div class="td-main">
+      <figure class="td-fig">{tile_svg(sid, "Sketch of the test: " + st["name"], fit="meet")}<figcaption>Sketch, not to scale.</figcaption></figure>
       <div class="td-lead">{lead}</div>
       {f'<p class="td-why"><b>Why it matters.</b> {esc(st["why"])}</p>' if st.get("why") else ''}
       {build}
@@ -1873,7 +1891,8 @@ def test_section(m: dict, sid: str, st: dict) -> str:
     <aside class="td-side">
       <h3>A model passes if it can</h3><ul class="td-must">{must}</ul>
       {f'<p class="small muted">{esc(grid)}</p>' if grid else ''}
-      <h3>Compared with</h3><p>{esc(truth)}{(" · " + esc(src)) if src else ""}</p>
+      <h3>Compared with</h3><p>{esc(truth)}{(", " + esc(src)) if src else ""}</p>
+      {f'<h3>Results</h3><p>{result_line}</p>' if result_line else ''}
       <div class="btns">{"".join(links)}</div>
     </aside>
   </div>
@@ -2026,14 +2045,14 @@ def case_page(m: dict, runs: dict, exact: dict | None, profiles: dict, legacy_fi
     if (sid.startswith("A1D") or sid.startswith("A12")) and m["status"] != "draft":
         nyl = NOT_YET_DRAINAGE if sid.startswith("A1D") else NOT_YET_COUPLED
         not_yet = (f'<div class="notyet"><div><b>Not run yet:</b> {esc(", ".join(nyl))}</div>'
-                   f'<a href="../score.html#{sid}" style="font-weight:600">Run it and add yours →</a></div>')
+                   f'<a href="../score.html#{sid}" style="font-weight:600">Run it and add yours</a></div>')
     elif m["track"] == "A" and m["physics"]["dimensionality"] in ("1D", "2D") and m["status"] != "draft":
         missing = [SOLVER[k]["name"] for k in PRODUCTION_2D if k not in runs and not k.startswith("lisflood-")]
         if not any(k.startswith("lisflood") for k in runs):
             missing.append("LISFLOOD-FP")
         missing = list(dict.fromkeys(missing)) + NOT_YET
         not_yet = (f'<div class="notyet"><div><b>Not run yet:</b> {esc(", ".join(missing))}</div>'
-                   f'<a href="../score.html#{sid}" style="font-weight:600">Run it and add yours →</a></div>')
+                   f'<a href="../score.html#{sid}" style="font-weight:600">Run it and add yours</a></div>')
     models = results_section(m, sid, runs, order, not_yet, case_note)
     # convergence + status
     conv = "" if panels.get("conv") else conv_chart(m, runs)
@@ -2127,19 +2146,14 @@ def case_page(m: dict, runs: dict, exact: dict | None, profiles: dict, legacy_fi
              "measured": "Laboratory or field measurements", "pinned_engine": "A pinned reference engine"}.get(kind, "")
     n_run = len(runs)
     best_sc = min((x for x in (measures.score(c) for c in runs.values()) if x is not None), default=None)
-    result_line = (f"<b>{n_run}</b> model{'s' if n_run != 1 else ''} · closest {esc(measures.label(best_sc))}" if n_run else "No model run yet")
-    hero_chart = bool(chart_html) and not net_html
-    art = (f'<figure class="case-art">{tile_svg(sid, "Sketch of the test: " + st["name"], fit="meet")}'
-           f'<figcaption><dl class="glance"><dt>Right answer</dt><dd>{esc(truth)}{(" · " + esc(_source_short(m))) if _source_short(m) else ""}</dd>'
-           f'<dt>Results</dt><dd>{result_line} · <a href="#models">see them ↓</a></dd>'
-           f'<dt>Must</dt><dd>{esc(st["must"][0])}</dd></dl>'
-           f'<span class="small">Sketch, not to scale.</span></figcaption></figure>') if not hero_chart else ""
+    result_line = (f"{n_run} model{'s' if n_run != 1 else ''} run, the closest {esc(measures.label(best_sc))}" if n_run else "No model run yet")
+    result_link = (f'{result_line}. <a href="#models">See every result</a>' if n_run else result_line)
     live = "".join(panels.get(k, "") for k in ("coupled", "network", "maps"))
     if live:  # the interactive picture replaces the sketch and the network thumbnail
         top = f'<section class="section case-live" id="see">{live}</section>' + (f'<section class="section" style="padding-bottom:0"><h2>Along a line</h2>{figure}</section>' if figure and panels.get("maps") else figure)
-        body = f'<div class="wrap">{head}{test_section(m, sid, st)}{top}{data_card_html(m)}{netsec}{models}{conv_live}{split}{tech}</div>{chart_data}'
+        body = f'<div class="wrap">{head}{test_section(m, sid, st, result_link)}{top}{data_card_html(m)}{netsec}{models}{conv_live}{split}{tech}</div>{chart_data}'
     else:
-        body = f'<div class="wrap">{head}{test_section(m, sid, st)}{art}{model_file_card(m)}{figure}{data_card_html(m)}{netsec}{models}{conv_live}{split}{tech}</div>{chart_data}'
+        body = f'<div class="wrap">{head}{test_section(m, sid, st, result_link)}{model_file_card(m)}{figure}{data_card_html(m)}{netsec}{models}{conv_live}{split}{tech}</div>{chart_data}'
     scripts = ('<script src="../static/chart.js" defer></script>' if chart_html else "") + panels.get("scripts", "")
     return layout(st["name"], body, "results.html", depth=1, description=st["question"], scripts=scripts, math=True,
                   og_image=f"assets/og/{sid}.png", path=f"tests/{sid}.html")
@@ -2283,7 +2297,7 @@ def about_page(manifests: list[dict], runs: dict) -> str:
     </ul></div>
   <div class="card"><h2>Where the evidence is thin</h2>
     <ul>
-      <li>{plural(n_val, "test")} so far compare{"s" if n_val == 1 else ""} models with laboratory or field measurements; the rest use exact solutions or another code. <a href="results.html#in-preparation">Datasets being sought →</a></li>
+      <li>{plural(n_val, "test")} so far compare{"s" if n_val == 1 else ""} models with laboratory or field measurements; the rest use exact solutions or another code. <a href="results.html#in-preparation">Datasets being sought</a></li>
       <li>{"No test is" if n_frozen == 0 else plural(n_frozen, "test") + (" is" if n_frozen == 1 else " are")} frozen yet: a test is frozen once its reference has been reviewed and independent models have run it, so candidate tests may still be corrected.</li>
       {f'<li>No evidence yet on: {esc(", ".join(gaps))}.</li>' if gaps else ''}
       <li>Production software runs on shared cloud machines, so run times are context, not a speed comparison.</li>
