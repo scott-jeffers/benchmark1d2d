@@ -235,5 +235,10 @@
       }, { threshold: 0.4 }).observe(svg);
     }
   }
-  document.querySelectorAll("section.replay").forEach(init);
+  // a chart folded inside a closed <details> is drawn when it is first opened (it has no width before)
+  document.querySelectorAll("section.replay").forEach(function (sec) {
+    var d = sec.closest("details:not([open])");
+    if (!d) return init(sec);
+    d.addEventListener("toggle", function once() { if (d.open) { d.removeEventListener("toggle", once); init(sec); } });
+  });
 })();
