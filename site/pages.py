@@ -955,12 +955,16 @@ def json_script(id_: str, data: Any) -> str:
 
 
 def _ritter_hero() -> str:
-    return """<svg viewBox="0 0 600 250" role="img" aria-label="Animated exact solution of a dam break: a wall of water collapses and spreads over dry ground" id="hero-svg">
-  <rect x="20" y="220" width="560" height="14" fill="var(--bed-soft)"></rect>
-  <path id="hero-water" d="M20,220 L20,60 L300,60 L300,220 Z" fill="var(--water)" fill-opacity="0.22" stroke="var(--water)" stroke-width="2.5" stroke-linejoin="round"></path>
-  <line x1="300" x2="300" y1="40" y2="220" stroke="var(--bed)" stroke-dasharray="4 5" stroke-width="1.5"></line>
-  <text x="306" y="52" font-size="13" fill="var(--ink-2)">dam removed at t = 0</text>
-  <text x="560" y="30" text-anchor="end" font-size="15" fill="var(--ink)" id="hero-t">t = 0 s</text>
+    """The dam-break test drawn as the test itself: the water before (dashed), the dam, and the exact surface as it runs."""
+    return """<svg viewBox="0 0 600 262" role="img" aria-label="The dam-break test: 1 m of still water held by a dam over a dry, flat bed; the dam is removed and the exact water surface runs out over the bed" id="hero-svg">
+  <rect x="20" y="220" width="560" height="6" fill="var(--bed)"></rect>
+  <rect x="20" y="60" width="280" height="160" fill="none" stroke="var(--water-ink)" stroke-width="1.5" stroke-dasharray="5 4"></rect>
+  <path id="hero-water" d="M20,220 L20,60 L300,60 L300,220 Z" fill="var(--water)" fill-opacity="0.3" stroke="var(--water-ink)" stroke-width="2.5" stroke-linejoin="round"></path>
+  <line x1="300" x2="300" y1="34" y2="220" stroke="var(--bed)" stroke-width="1.5"></line>
+  <text x="28" y="52" font-size="13" fill="var(--ink)">before: 1 m of still water</text>
+  <text x="306" y="44" font-size="13" fill="var(--ink-2)">dam removed at t = 0</text>
+  <text x="440" y="246" text-anchor="middle" font-size="13" fill="var(--ink-2)">dry, flat, frictionless bed</text>
+  <text x="580" y="24" text-anchor="end" font-size="15" font-weight="600" fill="var(--ink)" id="hero-t">t = 0 s</text>
 </svg>"""
 
 
@@ -1034,59 +1038,61 @@ def home_page(manifests: list[dict], runs: dict, census, parity, evidence: dict)
     n_live = sum(1 for m in manifests if m["status"] != "draft")
     tcards += (f'<a class="card more-card" href="results.html"><div><b>{n_live}</b><span>tests with a known right answer</span></div>'
                f'<div class="more-groups">{"".join(f"<span>{esc(v)}</span>" for v in GROUPS.values())}</div>'
-               f'<span class="more-link">Browse every test →</span></a>')
+               f'<span class="more-link">Browse every test</span></a>')
+    live = [m for m in manifests if m["status"] != "draft"]
+    order_ix = {s_: i for i, s_ in enumerate(featured)}
+    live.sort(key=lambda m: (order_ix.get(sid_of(m["test_id"]), len(featured)), list(GROUPS).index(story(m)["group"]) if story(m)["group"] in GROUPS else 99, m["test_id"]))
+    tiles = "".join(test_card(m, runs, compact=True) for m in live)
+    groups_present = [g for g in GROUPS if any(story(m)["group"] == g for m in live)]
+    chips = (f'<button type="button" class="chip" aria-pressed="true" data-chip="all">All {n_live}</button>'
+             + "".join(f'<button type="button" class="chip" aria-pressed="false" data-chip="{g}">{esc(GROUPS[g])}</button>' for g in groups_present))
+    kinds_dl = "".join(
+        f'<div><dt>{esc(v["name"])}</dt><dd>Compared with {esc(v["truth"])}. '
+        f'<span class="muted">{plural(sum(1 for m in manifests if m["status"] != "draft" and evidence_kinds.evidence_of(m) == k_), "test")}</span></dd></div>'
+        for k_, v in evidence_kinds.EVIDENCE.items())
+    built = datetime.now(timezone.utc).strftime("%d %b %Y")
     body = f"""
+<div class="status-strip"><div class="wrap">
+  <div><span>Last built</span><b>{built}</b></div>
+  <div><span>Tests ready to run</span><b>{n_live}, and {n_tests - n_live} waiting on data</b></div>
+  <div><span>Programs re-run on new releases</span><b>{len(families)}</b></div>
+  <div><span>Protocol</span><b>Evidence {difference.PROTOCOL_VERSION}, scorer {difference.METHOD_VERSION}</b></div>
+</div></div>
 <div class="wrap">
-<section class="home-board">
+<section class="home-hero">
   <div>
-    <h1>What evidence is there that a water model gets it right?</h1>
-    <p class="lede">Open, reproducible evidence for flood, river, drainage and water-network models. Every model runs the same inputs, every result shows how the model was set up, and the suite re-runs itself on a schedule and checks every week for new engine releases. Nothing is ranked: each result is a measurement.</p>
-    <div class="btns"><a class="btn primary" href="profiles.html">See the evidence profiles</a><a class="btn ghost" href="score.html">Score your model</a></div>
+    <h1>A benchmark suite for water models</h1>
+    <p class="lede">{n_live} tests for flood, river, drainage and water-network models. Each one isolates something a model must get right on a real project, from a sewer running full to a dam failing, and each has a known right answer.</p>
+    <div class="btns"><a class="btn primary" href="results.html">Browse the tests</a><a class="btn ghost" href="score.html">Run a test on your model</a></div>
   </div>
+  <figure class="hero-fig">
+    <figcaption><b>Dam break onto dry ground: the test, and its exact answer</b><a href="tests/A1F-010.html">A1F-010</a></figcaption>
+    {_ritter_hero()}
+  </figure>
 </section>
-<section class="section tight" aria-label="Three kinds of evidence">
-  <h2>Three ways to know a model gets it right</h2>
-  <div class="grid how">{kinds_html}</div>
+<section class="steps-row" aria-label="How a test works">
+  <ol>
+    <li><b>Same inputs</b><span>Every model gets identical terrain, flows and settings, each file fixed by a fingerprint.</span></li>
+    <li><b>A known right answer</b><span>An exact solution, a laboratory measurement, or a pinned reference engine.</span></li>
+    <li><b>A result anyone can re-run</b><span>Each result is a percent difference, re-run on a schedule, with the set-up behind it.</span></li>
+  </ol>
 </section>
-<section class="section tight" aria-label="At a glance">
-  <div class="stats">
-    <div><b>{n_live}</b><span>tests ready to run, from pipes to floodplains, and {n_tests - n_live} more waiting on data</span></div>
-    <div><b>{len(families)}</b><span>programs, including {esc(', '.join(prod_names[:4]))}, in {len([k for k in solvers_seen if SOLVER.get(k, {}).get("kind") != "suite"])} set-ups</span></div>
-    <div><b>{n_runs:,}</b><span>results, every one re-run from scratch when anything changes</span></div>
-    <div><b>{n_models:,}</b><span>real SWMM models checked for engine compatibility</span></div>
-  </div>
-</section>
-<section class="section">
-  <h2>Start where you are</h2>
-  <div class="grid">
-    <a class="card" href="results.html"><div class="kicker">I use flood or drainage models</div><h3>See the evidence for the problem you model</h3><p>For each kind of flow, what exact solutions, measurements and reference engines say about each model, and how it was set up.</p></a>
-    <a class="card" href="score.html"><div class="kicker">I build a solver</div><h3>Score your code</h3><p>Download the inputs, run them, and check your results in the browser before you submit.</p></a>
-    <a class="card" href="how-it-works.html"><div class="kicker">I review model results</div><h3>Check why a result can be trusted</h3><p>Fixed inputs, pinned software versions, every result reproducible.</p></a>
-  </div>
+<section class="section tight" id="tests">
+  <div class="head-row"><h2>The tests</h2><a href="results.html">See every result</a></div>
+  <div class="chips" role="group" aria-label="Show tests for one kind of flow">{chips}</div>
+  <div class="tile-grid" id="home-tiles">{tiles}</div>
+  <dl class="kinds">{kinds_dl}</dl>
 </section>
 </div>
 <section class="dark section">
   <div class="wrap">
-    <div class="head-row"><h2>What the tests found</h2><a href="results.html">All results →</a></div>
+    <div class="head-row"><h2>What the tests found</h2><a href="results.html">All results</a></div>
     <div class="grid two">{findings}</div>
   </div>
 </section>
 <div class="wrap">
-<section class="section">
-  <div class="head-row"><div><h2>Tests built from real engineering questions</h2>
-  <p class="muted" style="margin:0">Each one isolates something a model has to get right on a real project, from a sewer pipe running full to a dam failing above a city.</p></div>
-  <a href="results.html" style="font-weight:600">All {n_live} tests →</a></div>
-  {TIER_LEGEND}
-  <div class="grid narrow">{tcards}</div>
-</section>
-<section class="section" id="how">
-  <h2>How it works</h2>
-  <div class="grid how">
-    <div class="card"><div class="label">01 — Same inputs</div><p>Every model gets identical terrain, flows and settings, each file fixed by a fingerprint so nobody can quietly change it.</p></div>
-    <div class="card"><div class="label">02 — A known right answer</div><p>An exact mathematical solution, laboratory measurements, or — for compatibility — the output of a pinned SWMM or EPANET release.</p></div>
-    <div class="card"><div class="label">03 — A result anyone can check</div><p>Every result as a percent difference from the right answer, with the measurement behind it. Every result is re-run automatically and signed.</p></div>
-  </div>
-  <p class="muted" style="margin-top:24px">Want the full method — convergence rates, what each difference is measured against, the audit log? <a href="how-it-works.html">Read how it works</a>.</p>
+<section class="section tight">
+  <p class="muted">Want the full method: convergence rates, what each difference is measured against, the audit log? <a href="how-it-works.html">Read how it works</a>.</p>
 </section>
 </div>"""
     script = """<script>
@@ -1097,6 +1103,10 @@ function draw(){var tt=Math.min(t,60),d='M20,220 ';for(var x=400;x<=1600;x+=6){d
 p.setAttribute('d',d+'L580,220 Z');tl.textContent='t = '+tt.toFixed(0)+' s';}
 if(red){t=40;draw();return;}
 setInterval(function(){t=t>=72?0:t+0.4;draw();},50);draw();})();
+(function(){var chips=document.querySelectorAll('.chips .chip'),tiles=document.querySelectorAll('#home-tiles [data-group]');
+chips.forEach(function(c){c.addEventListener('click',function(){var g=c.getAttribute('data-chip');
+chips.forEach(function(o){o.setAttribute('aria-pressed',o===c?'true':'false');});
+tiles.forEach(function(t){t.hidden=!(g==='all'||t.getAttribute('data-group')===g);});});});})();
 </script>"""
     return layout(SITE_NAME, body, "index.html", scripts=script)
 
@@ -1106,12 +1116,29 @@ TIER_LEGEND = ('<p class="tier-legend small muted"><b>T0</b> engine defaults · 
                '<b>T2</b> expert settings, each named on the model page. Percentages are each result\'s difference from the right answer.</p>')
 
 
-def test_card(m: dict, runs: dict, up: str = "", status_text: str | None = None) -> str:
-    """A tile for one test: picture, topic, question and how the models did."""
+def test_card(m: dict, runs: dict, up: str = "", status_text: str | None = None, compact: bool = False) -> str:
+    """A tile for one test: picture, topic, question and how the models did.
+
+    compact: the home page's tile, which explains the test (picture, question, what a model must do)
+    and keeps the results to one line."""
     sid = sid_of(m["test_id"])
     st = story(m)
     by = runs.get(m["test_id"]) or {}
     scored = [k for k in by if SOLVER.get(k, {}).get("kind") != "compat" or m["track"] == "B"]
+    if compact:
+        rows_ = [r for r in ORDER({k: by[k] for k in scored})] if scored else []
+        real_ = [r for r in rows_ if SOLVER[r["key"]]["kind"] != "suite"] or rows_
+        must = (st.get("must") or [""])[0]
+        must = must[:1].upper() + must[1:] if must else ""
+        res = (f'{plural(len(real_), "model")} run' if real_ else "Not run yet")
+        best = [r["score"] for r in real_ if r.get("score") is not None]
+        if best:
+            res += f', closest {esc(measures.short(min(best, key=abs)))}'
+        return (f'<a class="card test-card compact" href="{up}tests/{sid}.html" data-group="{st["group"]}">{tile_svg(sid)}'
+                f'<div class="body"><div class="tc-kick"><span>{esc(GROUPS.get(st["group"], ""))}</span><span>{esc(sid)}</span></div>'
+                f'<h3>{esc(st["name"])}</h3><p class="tc-q">{esc(st["question"])}</p>'
+                + (f'<p class="tc-must">Passes if it can {esc(must[:1].lower() + must[1:])}.</p>' if must else "")
+                + f'<div class="tc-result">{res}</div></div></a>')
     if status_text:
         score = f'<div class="tc-score">{esc(status_text)}</div>'
     elif scored:
