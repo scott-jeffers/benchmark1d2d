@@ -1160,3 +1160,27 @@ details.model-card { min-width: 0; overflow-wrap: anywhere; }
 .more-series[open] summary { margin-bottom: 4px; }
 .more-series p { margin: 0 0 8px; }
 @media (max-width: 600px) { .td-fig { margin: -20px -20px 18px; } .td-fig figcaption { padding: 8px 20px; } }
+
+/* ── density: less scrolling on test pages ─────────────────────────────── */
+.section { padding: 44px 0; }
+.case-head { padding: 12px 0 20px; }
+.replay { border-radius: var(--radius); padding: 16px 20px 14px; }
+.td-main { padding: 22px 26px; }
+.td-intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 22px; align-items: start; }
+.td-intro .td-fig { margin: 0; border: 1px solid var(--rule-2); border-radius: var(--radius); }
+.td-intro .td-fig svg.tile { max-height: 200px; }
+.td-intro .td-fig figcaption { padding: 6px 12px; font-size: 12px; }
+.td-lead p { font-size: 17px; }
+.td-main h3 { margin: 16px 0 8px; padding-top: 14px; }
+.td-step { padding: 8px 0; grid-template-columns: 130px minmax(0, 1fr); }
+.rs-head, .rs-row > summary { padding-top: 8px; padding-bottom: 8px; }
+.rs-group { margin-top: 18px; }
+details.fold { margin-top: 14px; }
+details.fold > summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 10px 0; width: max-content; }
+details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+details.fold[open] > summary { margin-bottom: 6px; }
+@media (max-width: 760px) { .td-intro { grid-template-columns: minmax(0, 1fr); } }
+.sens { margin-top: 28px; }
+.sens h3 { margin: 0 0 6px; }
+.sens-tb td { vertical-align: top; padding-top: 8px; padding-bottom: 8px; }
+.sens-tb details summary { cursor: pointer; color: var(--accent); font-size: 14px; white-space: nowrap; }

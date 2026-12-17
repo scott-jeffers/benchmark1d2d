@@ -518,29 +518,36 @@ for _p in sorted(p for p in (Path(__file__).parent / "fixtures" / "sensitivity")
 
 
 def sensitivity_html(sid: str) -> str:
-    """How far reasonable set-up choices move each audited model's result on this test (protocol 4.0 §3)."""
-    out = []
+    """How far reasonable set-up choices move each audited model's result on this test (protocol 4.0 §3): one compact table."""
+    rows, dates = [], []
     for key, d in SENSITIVITY.items():
         e = (d.get("tests") or {}).get(sid)
         if not e or key not in SOLVER:
             continue
-        rows = "".join(
+        sub = "".join(
             f'<tr><td>{esc(d["variants"].get(v, v))}</td><td class="num">'
             + (f'<span class="lb-cell {measures.klass(r.get("percent_difference"))}">{esc(measures.short(r.get("percent_difference")))}</span>' if r.get("completed") else "did not run")
             + f'</td><td class="small">{"engine flags the run" if r.get("engine_flagged") else ""}</td></tr>'
             for v, r in e["variants"].items())
-        out.append(
-            f'<section class="section"><h3>How much the set-up matters: {esc(SOLVER[key]["name"])}</h3>'
-            f'<p>Across {len(e["variants"])} set-ups a competent user could choose (one option changed at a time from the published one), '
-            f'the result ranges from <b>{esc(measures.short(e["low"]))}</b> ({esc(d["variants"].get(e["low_variant"], e["low_variant"]))}) '
-            f'to <b>{esc(measures.short(e["high"]))}</b> ({esc(d["variants"].get(e["high_variant"], e["high_variant"]))}). '
-            f'{"<b>The set-up matters here as much as the software.</b> " if (e["high"] or 0) > 2 * max(e["low"] or 0, 0.5) else "The set-up moves this result little. "}'
+        big = (e["high"] or 0) > 2 * max(e["low"] or 0, 0.5)
+        lo_v = d["variants"].get(e["low_variant"], e["low_variant"])
+        hi_v = d["variants"].get(e["high_variant"], e["high_variant"])
+        rows.append(
+            f'<tr><td><b>{esc(SOLVER[key]["name"])}</b><div class="small muted">{esc(SOLVER[key].get("sub", ""))}</div></td><td class="num">{len(e["variants"])}</td>'
+            f'<td><b>{esc(measures.short(e["low"]))}</b> to <b>{esc(measures.short(e["high"]))}</b>'
+            f'<div class="small muted">{esc(lo_v)} / {esc(hi_v)}</div></td>'
+            f'<td>{"<b>As much as the software</b>" if big else "Little"}</td>'
+            f'<td><details><summary>Every set-up</summary><div class="table-scroll"><table class="tb"><tbody>{sub}</tbody></table></div></details></td></tr>')
+        dates.append(f'{esc(d.get("date", ""))}{(" with " + esc(d["engine"])) if d.get("engine") else ""} by <a href="{BLOB}{esc(d.get("script", ""))}">{esc(d.get("script", ""))}</a>')
+    if not rows:
+        return ""
+    return (f'<div class="sens"><h3>How much the set-up matters</h3>'
+            f'<p class="small">Each audited model was re-run with set-ups a competent user could choose, one option changed at a time from the published one. '
             f'Geometry, boundaries, friction and grid stay the test\'s own.</p>'
-            f'<details><summary>Every set-up</summary><div class="table-scroll"><table class="tb"><thead><tr><th>Set-up</th><th class="num">Difference</th><th></th></tr></thead>'
-            f'<tbody>{rows}</tbody></table></div></details>'
-            f'<p class="small muted">Run {esc(d.get("date", ""))}{(" with " + esc(d["engine"])) if d.get("engine") else ""} by <a href="{BLOB}{esc(d.get("script", ""))}">{esc(d.get("script", ""))}</a>. '
-            f'Think a set-up outside this range would do better? <a href="../setups.html#propose">Propose it</a>.</p></section>')
-    return "".join(out)
+            f'<div class="table-scroll"><table class="tb sens-tb"><thead><tr><th>Model</th><th class="num">Set-ups</th><th>Result ranges from (best / worst set-up)</th>'
+            f'<th>Set-up moves it</th><th></th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+            f'<p class="small muted">Run {"; ".join(dict.fromkeys(dates))}. Think a set-up outside these ranges would do better? '
+            f'<a href="../setups.html#propose">Propose it</a>.</p></div>')
 
 
 ROLE_WORDS = {"calibration": "calibration: a team may tune against it", "scored": "scored: nobody may tune against it",
@@ -1548,14 +1555,13 @@ def compare_chart(m: dict, runs: dict, exact: dict | None, profiles: dict) -> tu
         lo = front_exact - 4 * (front_limit or 10)
         close = dict(data, exact=ex_final, rescale=False, dam=None, front=True, front_marks=True,
                      xlim=[lo, front_exact + 3 * (front_limit or 10) + 40], ylim=[0, 0.16])
-        html_ += f"""<section class="replay" aria-label="Close-up of the flood front">
-  <h3 class="h3">Close-up of the front</h3>
+        html_ += f"""<details class="fold"><summary>Close-up of the flood front</summary><section class="replay" aria-label="Close-up of the flood front">
   <p class="small muted" style="margin:0 0 8px">The last stretch of the flood, 15 times taller. The dashed line is the exact front (where the last 5 % of the released water begins), the shaded band the {nice(front_limit or 0, 2)} m allowed, and each triangle a model's front.</p>
   <svg class="chart" viewBox="0 0 1000 380" role="img" aria-label="Close-up of the flood front: exact answer and model results"></svg>
   <div class="controls"><div class="readout"></div></div>
   {series_key("Show on the close-up")}
   {_data_script(close)}
-</section>"""
+</section></details>"""
     return html_, ""
 
 
@@ -1883,9 +1889,11 @@ def test_section(m: dict, sid: str, st: dict, result_line: str = "") -> str:
   <h2>The test</h2>
   <div class="td-grid">
     <div class="td-main">
-      <figure class="td-fig">{tile_svg(sid, "Sketch of the test: " + st["name"], fit="meet")}<figcaption>Sketch, not to scale.</figcaption></figure>
-      <div class="td-lead">{lead}</div>
-      {f'<p class="td-why"><b>Why it matters.</b> {esc(st["why"])}</p>' if st.get("why") else ''}
+      <div class="td-intro">
+        <figure class="td-fig">{tile_svg(sid, "Sketch of the test: " + st["name"], fit="meet")}<figcaption>Sketch, not to scale.</figcaption></figure>
+        <div><div class="td-lead">{lead}</div>
+        {f'<p class="td-why"><b>Why it matters.</b> {esc(st["why"])}</p>' if st.get("why") else ''}</div>
+      </div>
       {build}
     </div>
     <aside class="td-side">
@@ -1978,6 +1986,7 @@ def results_section(m: dict, sid: str, runs: dict, order: list[dict], not_yet: s
     for r in order:
         groups.setdefault(tier_of(r["key"]) or "T0", []).append(r["key"])
     body = []
+    n_more = sum(len(groups.get(t) or []) for t in ("T1", "T2"))
     for t in ("T0", "T1", "T2"):
         keys = groups.get(t) or []
         if not keys:
@@ -2003,6 +2012,8 @@ def results_section(m: dict, sid: str, runs: dict, order: list[dict], not_yet: s
 </details>""")
         body.append(f'<div class="rs-group"><div class="rs-group-head"><h3>{esc(title)}</h3><p class="small muted">{esc(what)}</p></div>'
                     f'<div class="rs-list"><div class="rs-head" aria-hidden="true"><span>Model</span><span>Difference</span><span>Largest in</span><span>Run time</span><span></span></div>{"".join(rows)}</div></div>')
+    if n_more and len(body) > 1:  # the defaults lead; tuned set-ups are one click away
+        body = [body[0], f'<details class="fold rs-more"><summary>{n_more} more run{"s" if n_more != 1 else ""} with tuned set-ups</summary>{"".join(body[1:])}</details>']
     return f"""<section class="section" id="models">
   <div class="head-row"><h2 style="margin:0">Results</h2><div class="pf-tools"><button type="button" class="btn ghost sm" data-open-all="#models details.rs-row">Open all</button><button type="button" class="btn ghost sm" data-close-all="#models details.rs-row">Close all</button></div></div>
   <p class="muted">The difference is the largest error over the test's accuracy checks, as a percentage of the right answer. Select a model to see how it was built, each check, and the files to verify it.</p>
