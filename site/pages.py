@@ -739,7 +739,7 @@ def layout(title: str, body: str, active: str, depth: int = 0, description: str 
 <link rel="alternate" type="application/atom+xml" title="{SITE_NAME}: what's new" href="{up}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}static/style.css">
 <link rel="icon" href="{up}static/favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
@@ -958,9 +958,9 @@ def _ritter_hero() -> str:
     return """<svg viewBox="0 0 600 250" role="img" aria-label="Animated exact solution of a dam break: a wall of water collapses and spreads over dry ground" id="hero-svg">
   <rect x="20" y="220" width="560" height="14" fill="var(--bed-soft)"></rect>
   <path id="hero-water" d="M20,220 L20,60 L300,60 L300,220 Z" fill="var(--water)" fill-opacity="0.22" stroke="var(--water)" stroke-width="2.5" stroke-linejoin="round"></path>
-  <line x1="300" x2="300" y1="40" y2="220" stroke="#8796A0" stroke-dasharray="4 5" stroke-width="1.5"></line>
-  <text x="306" y="52" font-size="13" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace">dam removed at t = 0</text>
-  <text x="560" y="30" text-anchor="end" font-size="15" fill="var(--ink)" font-family="IBM Plex Mono, monospace" id="hero-t">t = 0 s</text>
+  <line x1="300" x2="300" y1="40" y2="220" stroke="var(--bed)" stroke-dasharray="4 5" stroke-width="1.5"></line>
+  <text x="306" y="52" font-size="13" fill="var(--ink-2)">dam removed at t = 0</text>
+  <text x="560" y="30" text-anchor="end" font-size="15" fill="var(--ink)" id="hero-t">t = 0 s</text>
 </svg>"""
 
 
@@ -1262,11 +1262,12 @@ def results_page(manifests: list[dict], runs: dict, parity, census) -> str:
         n_models = max(n_models, int(summ["models"]))
         sc = df[df["status"] == "scored"]
         w = sc["worst_pct"].abs()
-        parts = [(int((w == 0).sum()), "#155E3B", "identical"), (int(((w > 0) & (w <= 1)).sum()), "#0B6FB8", "within 1 %"),
-                 (int(((w > 1) & (w <= 5)).sum()), "#7FB2D9", "1–5 %"), (int((w > 5).sum()), "#D9622B", "over 5 %"),
-                 (int(len(df) - len(sc)), "#C9D3D9", "could not run or nothing to compare")]
-        ink = {"#7FB2D9": "#0E1C26", "#C9D3D9": "#0E1C26", "#D9622B": "#0E1C26"}
-        bar = "".join(f'<div style="flex:{n} 1 0;background:{col};color:{ink.get(col, "#fff")}">{n if n > 40 else ""}</div>' for n, col, _ in parts if n)
+        # Theme tokens, so the bar follows light and dark mode: differences in the contour-brown ramp.
+        parts = [(int((w == 0).sum()), "var(--pass)", "identical"), (int(((w > 0) & (w <= 1)).sum()), "var(--div-2)", "within 1 %"),
+                 (int(((w > 1) & (w <= 5)).sum()), "var(--div-1)", "1–5 %"), (int((w > 5).sum()), "var(--div-0)", "over 5 %"),
+                 (int(len(df) - len(sc)), "var(--draft)", "could not run or nothing to compare")]
+        ink = {"var(--pass)": "var(--paper)", "var(--div-0)": "var(--paper)"}
+        bar = "".join(f'<div style="flex:{n} 1 0;background:{col};color:{ink.get(col, "var(--ink)")}">{n if n > 40 else ""}</div>' for n, col, _ in parts if n)
         key = "".join(f'<span><span class="sw" style="background:{col}"></span>{lab}</span>' for _, col, lab in parts)
         aria = ", ".join(f"{n} {lab}" for n, _, lab in parts)
         name = labels.get(summ["candidate"], summ["candidate"])
@@ -1351,7 +1352,7 @@ document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener(
 
 SCORE_LEGEND = ('<div class="legend-mini score-legend"><span>Percent difference from the right answer (shading for reading only, not a verdict):</span>'
                 + "".join(f'<span><i class="score {k}">{esc(t)}</i></span>' for _, k, t in measures.BANDS)
-                + '<span><b style="color:#A7B4BC">—</b> not run</span></div>')
+                + '<span><b style="color:var(--draft)">—</b> not run</span></div>')
 
 
 def _panel_html(c: dict | None) -> str:
@@ -1711,9 +1712,9 @@ def conv_chart(m: dict, runs: dict) -> str:
             if y0 <= math.log10(v) <= y1:
                 lab = length(v) if units == "m" else nice(v)
                 out.append(f'<line x1="{L}" x2="{W - R}" y1="{py(v):.1f}" y2="{py(v):.1f}" stroke="var(--rule-2)"/>'
-                           f'<text x="{L - 8}" y="{py(v) + 4:.1f}" text-anchor="end" font-size="12" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace">{lab}</text>')
+                           f'<text x="{L - 8}" y="{py(v) + 4:.1f}" text-anchor="end" font-size="12" fill="var(--ink-2)">{lab}</text>')
     for v in sorted(set(allx)):
-        out.append(f'<text x="{px(v):.1f}" y="{Hh - 22}" text-anchor="middle" font-size="12" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace">{nice(v, 3)}</text>')
+        out.append(f'<text x="{px(v):.1f}" y="{Hh - 22}" text-anchor="middle" font-size="12" fill="var(--ink-2)">{nice(v, 3)}</text>')
     out.append(f'<text x="{(L + W - R) / 2}" y="{Hh - 4}" text-anchor="middle" font-size="12" fill="var(--ink-2)">grid cell size</text>')
     legend = []
     for k, xs, ys, p in pts:

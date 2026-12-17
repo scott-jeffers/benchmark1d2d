@@ -34,7 +34,7 @@
     t = Math.max(0, Math.min(1, t));
     return [lo[0] + (hi[0] - lo[0]) * t, lo[1] + (hi[1] - lo[1]) * t, lo[2] + (hi[2] - lo[2]) * t];
   }
-  var UP = "#D9622B", DOWN = "#1F78C8";
+  var UP = css("--div-1"), DOWN = css("--water");
 
   // ── surface ──────────────────────────────────────────────────────────────
   var mapGeom = null;
@@ -75,13 +75,13 @@
         ctx.strokeStyle = col; ctx.globalAlpha = 0.55 * (q > 0 ? 1 - pulse : pulse); ctx.lineWidth = 2.5; ctx.stroke(); ctx.globalAlpha = 1;
       }
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fillStyle = dark() ? "#1c2a35" : "#fff"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = dark() ? "#e2eaf0" : "#16202a"; ctx.stroke();
-      ctx.beginPath(); ctx.arc(x, y, r - 3.5, 0, Math.PI * 2); ctx.fillStyle = Math.abs(q) > 1e-5 ? (q > 0 ? UP : DOWN) : (dark() ? "#4a5c6a" : "#a7b4bc"); ctx.fill();
+      ctx.fillStyle = css("--sheet"); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = css("--ink"); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y, r - 3.5, 0, Math.PI * 2); ctx.fillStyle = Math.abs(q) > 1e-5 ? (q > 0 ? UP : DOWN) : css("--draft"); ctx.fill();
       var lbl = mh.id + (Math.abs(q) > 1e-5 ? (q > 0 ? "  ↑ " : "  ↓ ") + fmt(Math.abs(q), 3) + " m³/s" : "");
       ctx.font = "600 12.5px " + css("--sans"); ctx.textBaseline = "middle";
       var tx = x + r + 8 + 120 > g.w ? x - r - 8 - ctx.measureText(lbl).width : x + r + 8, ty = Math.max(10, Math.min(g.h - 10, y));
       ctx.lineWidth = 4; ctx.strokeStyle = dark() ? "rgba(11,22,30,.9)" : "rgba(255,255,255,.92)"; ctx.lineJoin = "round"; ctx.strokeText(lbl, tx, ty);
-      ctx.fillStyle = dark() ? "#e2eaf0" : "#16202a"; ctx.fillText(lbl, tx, ty);
+      ctx.fillStyle = css("--ink"); ctx.fillText(lbl, tx, ty);
     });
     if (probe) {
       var px0 = probe.px, py0 = probe.py;
@@ -136,7 +136,7 @@
     hi += 0.15 * (hi - lo); lo -= 0.06 * (hi - lo);
     function X(x) { return L + x / chain.len * (W - L - Rr); }
     function Y(z) { return Tp + (hi - z) / (hi - lo) * (H - Tp - B); }
-    var ink = css("--ink"), ink2 = css("--ink-2"), rule = css("--rule"), water = dark() ? "#5BA7DB" : "#2C7DBE";
+    var ink = css("--ink"), ink2 = css("--ink-2"), rule = css("--rule"), water = css("--water");
     // grid
     for (var k = 0; k <= 4; k++) {
       var z = lo + (hi - lo) * k / 4;
@@ -247,11 +247,11 @@
     var mh = R.manholes[0], gone = R.volume.outflow.map(function (v) { return v; });
     chart(qSvg, R.manholes.map(function (m, i) { return { v: m.q, color: i ? css("--ink-2") : css("--ink"), fill: i ? null : "split" }; }), { zero: true });
     var crest = R.t.map(function () { return mh.crest; });
-    chart(lvSvg, [{ v: mh.H, color: dark() ? "#5BA7DB" : "#2C7DBE", w: 2.2, dash: "6 4" }, { v: mh.eta, color: css("--ink"), w: 2 }, { v: crest, color: css("--bed"), w: 2.5 }],
-      { legend: [{ name: "pipe head", color: dark() ? "#5BA7DB" : "#2C7DBE", dash: "6 4" }, { name: "street water", color: css("--ink") }, { name: "rim", color: css("--bed") }] });
+    chart(lvSvg, [{ v: mh.H, color: css("--water"), w: 2.2, dash: "6 4" }, { v: mh.eta, color: css("--ink"), w: 2 }, { v: crest, color: css("--bed"), w: 2.5 }],
+      { legend: [{ name: "pipe head", color: css("--water"), dash: "6 4" }, { name: "street water", color: css("--ink") }, { name: "rim", color: css("--bed") }] });
     var surf = R.volume.surface, net = R.volume.network, stack = surf.map(function (v, i) { return v + net[i]; });
-    chart(volSvg, [{ v: stack, color: dark() ? "#5BA7DB" : "#2C7DBE", fill: true }, { v: net, color: css("--ink-2"), fill: true }, { v: gone, color: css("--bed"), w: 2.2 }, { v: R.volume.inflow, color: css("--ink"), w: 1.5, dash: "5 4" }],
-      { lo: 0, legend: [{ name: "street", color: dark() ? "#5BA7DB" : "#2C7DBE" }, { name: "pipes", color: css("--ink-2") }, { name: "out", color: css("--bed") }, { name: "in", color: css("--ink"), dash: "5 4" }] });
+    chart(volSvg, [{ v: stack, color: css("--water"), fill: true }, { v: net, color: css("--ink-2"), fill: true }, { v: gone, color: css("--bed"), w: 2.2 }, { v: R.volume.inflow, color: css("--ink"), w: 1.5, dash: "5 4" }],
+      { lo: 0, legend: [{ name: "street", color: css("--water") }, { name: "pipes", color: css("--ink-2") }, { name: "out", color: css("--bed") }, { name: "in", color: css("--ink"), dash: "5 4" }] });
     var v0 = R.volume.surface[0] + R.volume.network[0];
     var inn = R.volume.inflow[fi], s = R.volume.surface[fi], n = R.volume.network[fi], o = R.volume.outflow[fi];
     var err = s + n + o - v0 - inn, base = Math.max(v0 + inn, 1e-9);

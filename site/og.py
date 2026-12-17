@@ -13,17 +13,17 @@ import io
 from pathlib import Path
 
 W, H = 1200, 630
-BG, INK, INK2, WATER, PASS, FAIL, RULE = "#0B161E", "#E2EAF0", "#A3B4C1", "#5BA7DB", "#6BCB98", "#F08A5D", "#26394A"
+BG, INK, INK2, WATER, PASS, FAIL, RULE = "#172026", "#E4ECEF", "#9AACB4", "#4FBAD3", "#7FD1A3", "#FF8A80", "#33434C"
 FONT_DIRS = ["/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/truetype/liberation", "/usr/share/fonts/truetype/freefont"]
 FONT_FILES = {"bold": ["DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf", "FreeSansBold.ttf"],
               "regular": ["DejaVuSans.ttf", "LiberationSans-Regular.ttf", "FreeSans.ttf"]}
 
 TILE_STYLE = """
-.w{fill:#5BA7DB;fill-opacity:.32}.ws{fill:none;stroke:#5BA7DB;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.g{fill:#3B2F1F}.gs{fill:none;stroke:#D1A35E;stroke-width:2}.s{fill:none;stroke:#A3B4C1;stroke-width:2}
-.sf{fill:#A3B4C1}.mh{fill:#12212C;stroke:#A3B4C1;stroke-width:2}.a{fill:#F08A5D;stroke:#F08A5D;stroke-width:2.5}
-.x{fill:none;stroke:#E2EAF0;stroke-width:1.5;stroke-dasharray:5 4;opacity:.7}.f{fill:none;stroke:#8CC4EE;stroke-width:2;stroke-linecap:round}
-.k{fill:none;stroke:#A3B4C1;stroke-width:1.2;opacity:.55}
+.w{fill:#4FBAD3;fill-opacity:.32}.ws{fill:none;stroke:#4FBAD3;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.g{fill:#3D3226}.gs{fill:none;stroke:#D9B38C;stroke-width:2}.s{fill:none;stroke:#9AACB4;stroke-width:2}
+.sf{fill:#9AACB4}.mh{fill:#1F2A31;stroke:#9AACB4;stroke-width:2}.a{fill:#F0A73A;stroke:#F0A73A;stroke-width:2.5}
+.x{fill:none;stroke:#E4ECEF;stroke-width:1.5;stroke-dasharray:5 4;opacity:.7}.f{fill:none;stroke:#9ADFEB;stroke-width:2;stroke-linecap:round}
+.k{fill:none;stroke:#9AACB4;stroke-width:1.2;opacity:.55}
 """
 
 
@@ -48,7 +48,7 @@ def _tile_png(sid: str, width: int) -> "Image.Image | None":
         return None
     inner = tiles.TILES[sid]() if sid in tiles.TILES else ""
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 120" width="{width}" height="{int(width * 120 / 280)}">'
-           f'<style>{TILE_STYLE}</style><rect width="280" height="120" fill="#102A3D"/>{inner}</svg>')
+           f'<style>{TILE_STYLE}</style><rect width="280" height="120" fill="#1F2A31"/>{inner}</svg>')
     try:
         png = cairosvg.svg2png(bytestring=svg.encode())
     except Exception:  # noqa: BLE001 - a picture is optional
@@ -137,6 +137,6 @@ def badge_svg(label: str, right: str, klass: str = "sn") -> str:
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="20" role="img" aria-label="{esc}: {right}">'
             f'<title>{esc}: {right}</title><linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/>'
             f'<stop offset="1" stop-opacity=".1"/></linearGradient><clipPath id="r"><rect width="{w}" height="20" rx="3" fill="#fff"/></clipPath>'
-            f'<g clip-path="url(#r)"><rect width="{lw}" height="20" fill="#24323D"/><rect x="{lw}" width="{rw}" height="20" fill="{col}"/>'
+            f'<g clip-path="url(#r)"><rect width="{lw}" height="20" fill="#26333B"/><rect x="{lw}" width="{rw}" height="20" fill="{col}"/>'
             f'<rect width="{w}" height="20" fill="url(#s)"/></g><g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">'
             f'<text x="{lw / 2}" y="14">{esc}</text><text x="{lw + rw / 2}" y="14">{right}</text></g></svg>')
