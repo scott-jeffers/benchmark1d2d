@@ -21,7 +21,7 @@ Output lands in `site/dist/`:
 
 | Page | Built by | Role |
 |------|----------|------|
-| `index.html` | `pages.home_page` | Home: the question, findings, featured tests |
+| `index.html` | `pages.home_page` | Home: the dam-break test, findings, every test as a row |
 | `results.html` | `pages.results_page` | Every test against every model, with a detail panel |
 | `tests/<ID>.html` | `pages.case_page` | One test in plain words, chart/replay, each model's checks, technical details |
 | `score.html` | `pages.score_page` | Downloads, results templates and the in-browser check |
