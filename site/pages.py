@@ -962,17 +962,20 @@ def json_script(id_: str, data: Any) -> str:
 
 
 def _ritter_hero() -> str:
-    """The dam-break test drawn as the test itself: the water before (dashed), the dam, and the exact surface as it runs."""
-    return """<svg viewBox="0 0 600 262" role="img" aria-label="The dam-break test: 1 m of still water held by a dam over a dry, flat bed; the dam is removed and the exact water surface runs out over the bed" id="hero-svg">
-  <rect x="20" y="220" width="560" height="6" fill="var(--bed)"></rect>
-  <rect x="20" y="60" width="280" height="160" fill="none" stroke="var(--water-ink)" stroke-width="1.5" stroke-dasharray="5 4"></rect>
-  <path id="hero-water" d="M20,220 L20,60 L300,60 L300,220 Z" fill="var(--water)" fill-opacity="0.3" stroke="var(--water-ink)" stroke-width="2.5" stroke-linejoin="round"></path>
-  <line x1="300" x2="300" y1="34" y2="220" stroke="var(--bed)" stroke-width="1.5"></line>
-  <text x="28" y="52" font-size="13" fill="var(--ink)">before: 1 m of still water</text>
-  <text x="306" y="44" font-size="13" fill="var(--ink-2)">dam removed at t = 0</text>
-  <text x="440" y="246" text-anchor="middle" font-size="13" fill="var(--ink-2)">dry, flat, frictionless bed</text>
-  <text x="580" y="24" text-anchor="end" font-size="15" font-weight="600" fill="var(--ink)" id="hero-t">t = 0 s</text>
+    """The dam-break test across the page: the water before (dashed), the dam, and the exact surface as it runs."""
+    return """<svg viewBox="0 0 1440 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The dam-break test: 1 m of still water held by a dam over a dry, flat bed; the dam is removed and the exact water surface runs out over the bed">
+  <rect x="-10" y="60" width="730" height="240" fill="none" stroke="var(--water-ink)" stroke-width="1.5" stroke-dasharray="6 5"></rect>
+  <path id="hero-water" d="M0,300 L0,60 L720,60 L720,300 Z" fill="var(--water)" fill-opacity="0.45"></path>
+  <path id="hero-line" d="M0,60 L720,60" fill="none" stroke="var(--water-ink)" stroke-width="3"></path>
+  <line x1="720" x2="720" y1="24" y2="300" stroke="var(--bed)" stroke-width="2"></line>
+  <rect x="0" y="300" width="1440" height="30" fill="var(--bed)"></rect>
 </svg>"""
+
+
+def _finding(href: str, num: str, title: str, text: str, chart: str = "") -> str:
+    """One result on the home page: the figure, what it means, and a small chart where the numbers allow one."""
+    return (f'<li><a href="{href}"><span class="fig">{num}</span>{chart}<span class="t">{title}</span>'
+            f'<span class="p">{text}</span></a></li>')
 
 
 def home_page(manifests: list[dict], runs: dict, census, parity, evidence: dict) -> str:
@@ -997,123 +1000,112 @@ def home_page(manifests: list[dict], runs: dict, census, parity, evidence: dict)
         order = sorted(fronts, key=lambda k: fronts[k])
         best, worst = order[0], order[-1]
         travel = (difference.scale_for("A1F-010", "volume_front") or (376.0,))[0]
-        cards.append(f"""<a class="finding" href="tests/A1F-010.html">
-  <div class="num">{nice(fronts[best], 2)}–{nice(fronts[worst], 2)} m</div>
-  <b>The dam-break front splits the field</b>
-  <p>A minute after the classic dam break, production codes put the flood front between {nice(fronts[best], 2)} m ({esc(SOLVER[best]["name"])}) and {nice(fronts[worst], 2)} m ({esc(SOLVER[worst]["name"])}) from the exact one: {nice(100 * fronts[best] / travel, 2)} % to {nice(100 * fronts[worst] / travel, 2)} % of the {nice(travel, 3)} m it travels.</p>
-</a>""")
+        bars = "".join(
+            f'<span class="hb-bar"><span>{esc(SOLVER[k]["name"])}</span><i style="width:{max(100 * fronts[k] / max(fronts[worst], 1e-9), 1):.1f}%"></i>'
+            f'<b>{nice(fronts[k], 2)}&nbsp;m</b></span>' for k in (best, worst))
+        lead = (f"""A minute after the classic dam break, production codes put the flood front between {nice(fronts[best], 2)} m ({esc(SOLVER[best]["name"])}) and {nice(fronts[worst], 2)} m ({esc(SOLVER[worst]["name"])}) from the exact one: {nice(100 * fronts[best] / travel, 2)} % to {nice(100 * fronts[worst] / travel, 2)} % of the {nice(travel, 3)} m it travels.""")
+        cards.append(_finding("tests/A1F-010.html", f"{nice(fronts[best], 2)}–{nice(fronts[worst], 2)} m",
+                              "The dam-break front splits the field", lead, f'<span class="bars">{bars}</span>'))
     if "hecras66" in (runs.get("A1F-001_macdonald_m1_backwater") or {}):
-        cards.append("""<a class="finding" href="tests/A1F-001.html">
-  <div class="num">0.001 ft</div>
-  <b>HEC-RAS rounds its inputs</b>
-  <p>HEC-RAS 6.6 stores elevations to the nearest thousandth of a foot, even in a metric model. Its backwater error is tiny (0.1 mm) but cannot shrink on finer grids.</p>
-</a>""")
+        cards.append(_finding("tests/A1F-001.html", "0.001 ft", "HEC-RAS rounds its inputs",
+            "HEC-RAS 6.6 stores elevations to the nearest thousandth of a foot, even in a metric model. Its backwater error is tiny (0.1 mm) but cannot shrink on finer grids."))
     for summ, df in parity or []:
         if summ.get("tier") == "nightly" and summ.get("candidate") == "swmm-5.1.15":
             sc = df[df["status"] == "scored"]
             same = int((sc["worst_pct"].abs() == 0).sum())
             pct = 100 * same / max(len(sc), 1)
-            cards.append(f"""<a class="finding" href="corpus.html">
-  <div class="num cool">{pct:.0f} %</div>
-  <b>SWMM 5.1 and 5.2 mostly agree</b>
-  <p>{same} of {len(sc)} real models give identical results. Pumps, green roofs and groundwater are where the versions part ways.</p>
-</a>""")
+            cards.append(_finding("corpus.html", f"{pct:.0f} %", "SWMM 5.1 and 5.2 mostly agree",
+                f"{same} of {len(sc)} real models give identical results. Pumps, green roofs and groundwater are where the versions part ways.",
+                f'<span class="part"><i style="width:{pct:.1f}%"></i></span>'))
     xb = [c for v in evidence.values() for c in v if not c.get("passed")]
     if xb:
         worst = max((abs(r["observed"]) for c in xb for r in c["criteria_results"] if r.get("observed") is not None and r["threshold"].get("units") == "%"), default=None)
         if worst:
-            cards.append(f"""<a class="finding" href="tests/B-RTC-001.html">
-  <div class="num">{nice(worst, 2)} %</div>
-  <b>Two builds of SWMM 5.2.4 disagree</b>
-  <p>The official Windows release and the Python build give different peak depths on a pump station run by control rules.</p>
-</a>""")
+            cards.append(_finding("tests/B-RTC-001.html", f"{nice(worst, 2)} %", "Two builds of SWMM 5.2.4 disagree",
+                "The official Windows release and the Python build give different peak depths on a pump station run by control rules."))
     fv = (runs.get("A1F-011_stoker_wet_bed_dambreak") or {})
     if fv.get("openswmm-fv", {}).get("passed") and not fv.get("swmm524", {"passed": True}).get("passed"):
-        cards.insert(1, """<a class="finding" href="tests/A1F-011.html">
-  <div class="num cool">SWMM 6</div>
-  <b>OpenSWMM 6's new routing gets the bore SWMM 5 misses</b>
-  <p>On a dam break into shallow water, HydroCouple's finite-volume routing gets the bore right and converges; SWMM's classic dynamic wave, in both 5.2.4 and 6, does not.</p>
-</a>""")
+        cards.insert(1, _finding("tests/A1F-011.html", "SWMM 6", "OpenSWMM 6's new routing gets the bore SWMM 5 misses",
+            "On a dam break into shallow water, HydroCouple's finite-volume routing gets the bore right and converges; SWMM's classic dynamic wave, in both 5.2.4 and 6, does not."))
     findings = "".join(cards[:4])
-    kinds_html = "".join(
-        f'<div class="card"><div class="label">{esc(v["name"])}</div><p>The truth: {esc(v["truth"])}. A difference means {esc(v["a_miss_means"])}.</p>'
-        f'<p class="small muted">{plural(sum(1 for m in manifests if m["status"] != "draft" and evidence_kinds.evidence_of(m) == k_), "test")}</p></div>'
-        for k_, v in evidence_kinds.EVIDENCE.items())
-    by_sid = {sid_of(m["test_id"]): m for m in manifests}
-    featured = ["A1F-010", "A2C-EA4", "A1F-042", "A1D-002", "A12-012", "A1P-020", "B-RTC-001"]
-    tcards = "".join(test_card(by_sid[s_], runs) for s_ in featured if s_ in by_sid)
+    # every test as a row under its kind of flow; the dam break opens its group, as it opens the page
     n_live = sum(1 for m in manifests if m["status"] != "draft")
-    tcards += (f'<a class="card more-card" href="results.html"><div><b>{n_live}</b><span>tests with a known right answer</span></div>'
-               f'<div class="more-groups">{"".join(f"<span>{esc(v)}</span>" for v in GROUPS.values())}</div>'
-               f'<span class="more-link">Browse every test</span></a>')
-    live = [m for m in manifests if m["status"] != "draft"]
-    order_ix = {s_: i for i, s_ in enumerate(featured)}
-    live.sort(key=lambda m: (order_ix.get(sid_of(m["test_id"]), len(featured)), list(GROUPS).index(story(m)["group"]) if story(m)["group"] in GROUPS else 99, m["test_id"]))
-    tiles = "".join(test_card(m, runs, compact=True) for m in live)
-    groups_present = [g for g in GROUPS if any(story(m)["group"] == g for m in live)]
-    chips = (f'<button type="button" class="chip" aria-pressed="true" data-chip="all">All {n_live}</button>'
-             + "".join(f'<button type="button" class="chip" aria-pressed="false" data-chip="{g}">{esc(GROUPS[g])}</button>' for g in groups_present))
+    live = sorted((m for m in manifests if m["status"] != "draft"), key=lambda m: (sid_of(m["test_id"]) != "A1F-010", m["test_id"]))
+    by_group = [(g, name, [m for m in live if story(m)["group"] == g]) for g, name in GROUPS.items()]
+    by_group = [x for x in by_group if x[2]]
+    tests = "".join(f'<section id="{g}"><h3>{esc(name)}</h3><ul>{"".join(test_row(m, runs) for m in ms)}</ul></section>' for g, name, ms in by_group)
+    contents = "".join(f'<li><a href="#{g}">{esc(name)} <span>{len(ms)}</span></a></li>' for g, name, ms in by_group)
     kinds_dl = "".join(
-        f'<div><dt>{esc(v["name"])}</dt><dd>Compared with {esc(v["truth"])}. '
-        f'<span class="muted">{plural(sum(1 for m in manifests if m["status"] != "draft" and evidence_kinds.evidence_of(m) == k_), "test")}</span></dd></div>'
+        f'<div><dt>{esc(v["name"])}</dt><dd>Compared with {esc(v["truth"])}.</dd>'
+        f'<dd class="n">{plural(sum(1 for m in manifests if m["status"] != "draft" and evidence_kinds.evidence_of(m) == k_), "test")}</dd></div>'
         for k_, v in evidence_kinds.EVIDENCE.items())
     built = datetime.now(timezone.utc).strftime("%d %b %Y")
     body = f"""
-<div class="status-strip"><div class="wrap">
-  <div><span>Last built</span><b>{built}</b></div>
-  <div><span>Tests ready to run</span><b>{n_live}, and {n_tests - n_live} waiting on data</b></div>
-  <div><span>Programs re-run on new releases</span><b>{len(families)}</b></div>
-  <div><span>Protocol</span><b>Evidence {difference.PROTOCOL_VERSION}, scorer {difference.METHOD_VERSION}</b></div>
-</div></div>
-<div class="wrap">
-<section class="home-hero">
-  <div>
+<section class="hb-open">
+  <div class="wrap">
     <h1>A benchmark suite for water models</h1>
-    <p class="lede">{n_live} tests for flood, river, drainage and water-network models. Each one isolates something a model must get right on a real project, from a sewer running full to a dam failing, and each has a known right answer.</p>
-    <div class="btns"><a class="btn primary" href="results.html">Browse the tests</a><a class="btn ghost" href="score.html">Run a test on your model</a></div>
+    <div class="hb-lead">
+      <p class="lede">{n_live} tests for flood, river, drainage and water-network models. Each one isolates something a model must get right on a real project, from a sewer running full to a dam failing, and each has a known right answer.</p>
+      <div class="btns"><a class="btn primary" href="results.html">Browse the tests</a><a class="btn ghost" href="score.html">Run a test on your model</a></div>
+    </div>
   </div>
-  <figure class="hero-fig">
-    <figcaption><b>Dam break onto dry ground: the test, and its exact answer</b><a href="tests/A1F-010.html">A1F-010</a></figcaption>
+  <figure class="hb-water">
     {_ritter_hero()}
+    <span class="l1">before: 1 m of still water</span><span class="l2">dam removed at t = 0</span><span class="l3">dry, flat, frictionless bed</span>
+    <b id="hero-t">t = 0 s</b>
+    <figcaption><b>Dam break onto dry ground: the test, and its exact answer</b><a href="tests/A1F-010.html">A1F-010</a></figcaption>
   </figure>
 </section>
-<section class="steps-row" aria-label="How a test works">
+<div class="wrap hb-book">
+<nav class="hb-toc" aria-label="On this page">
+  <ul>
+    <li><a href="#found">What the tests found</a></li>
+    <li><a href="#tests">The tests <span>{n_live}</span></a><ul>{contents}</ul></li>
+    <li><a href="#kinds">Kinds of evidence</a></li>
+  </ul>
+  <dl>
+    <div><dt>Last built</dt><dd>{built}</dd></div>
+    <div><dt>Tests ready to run</dt><dd>{n_live}, and {n_tests - n_live} waiting on data</dd></div>
+    <div><dt>Programs re-run on new releases</dt><dd>{len(families)}</dd></div>
+    <div><dt>Protocol</dt><dd>Evidence {difference.PROTOCOL_VERSION}, scorer {difference.METHOD_VERSION}</dd></div>
+  </dl>
+</nav>
+<div class="hb-col">
+<section class="hb-how" aria-label="How a test works">
   <ol>
     <li><b>Same inputs</b><span>Every model gets identical terrain, flows and settings, each file fixed by a fingerprint.</span></li>
     <li><b>A known right answer</b><span>An exact solution, a laboratory measurement, or a pinned reference engine.</span></li>
     <li><b>A result anyone can re-run</b><span>Each result is a percent difference, re-run on a schedule, with the set-up behind it.</span></li>
   </ol>
 </section>
-<section class="section tight" id="tests">
+<section class="hb-found" id="found">
+  <div class="head-row"><h2>What the tests found</h2><a href="results.html">All results</a></div>
+  <ul>{findings}</ul>
+</section>
+<section class="hb-tests" id="tests">
   <div class="head-row"><h2>The tests</h2><a href="results.html">See every result</a></div>
-  <div class="chips" role="group" aria-label="Show tests for one kind of flow">{chips}</div>
-  <div class="tile-grid" id="home-tiles">{tiles}</div>
-  <dl class="kinds">{kinds_dl}</dl>
+  {tests}
+</section>
+<section class="hb-kinds" id="kinds">
+  <h2>Kinds of evidence</h2>
+  <dl>{kinds_dl}</dl>
+  <p>Want the full method: convergence rates, what each difference is measured against, the audit log? <a href="how-it-works.html">Read how it works</a>.</p>
 </section>
 </div>
-<section class="dark section">
-  <div class="wrap">
-    <div class="head-row"><h2>What the tests found</h2><a href="results.html">All results</a></div>
-    <div class="grid two">{findings}</div>
-  </div>
-</section>
-<div class="wrap">
-<section class="section tight">
-  <p class="muted">Want the full method: convergence rates, what each difference is measured against, the audit log? <a href="how-it-works.html">Read how it works</a>.</p>
-</section>
 </div>"""
     script = """<script>
-(function(){var p=document.getElementById('hero-water'),tl=document.getElementById('hero-t');if(!p)return;
+(function(){var p=document.getElementById('hero-water'),l=document.getElementById('hero-line'),tl=document.getElementById('hero-t');if(!p)return;
 var g=9.81,h0=1,x0=1000,c0=Math.sqrt(g*h0),t=0,red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function depth(x,t){if(t<=0)return x<=x0?h0:0;if(x<=x0-c0*t)return h0;if(x>=x0+2*c0*t)return 0;var a=2*c0-(x-x0)/t;return a*a/(9*g);}
-function draw(){var tt=Math.min(t,60),d='M20,220 ';for(var x=400;x<=1600;x+=6){d+='L'+(20+(x-400)/1200*560).toFixed(1)+','+(220-depth(x,tt)*160).toFixed(1)+' ';}
-p.setAttribute('d',d+'L580,220 Z');tl.textContent='t = '+tt.toFixed(0)+' s';}
+function draw(){var tt=Math.min(t,60),d='';for(var x=400;x<=1600;x+=5){d+=(d?'L':'M')+((x-400)/1200*1440).toFixed(1)+','+(300-depth(x,tt)*240).toFixed(1)+' ';}
+l.setAttribute('d',d);p.setAttribute('d',d+'L1440,300 L0,300 Z');tl.textContent='t = '+tt.toFixed(0)+' s';}
 if(red){t=40;draw();return;}
-setInterval(function(){t=t>=72?0:t+0.4;draw();},50);draw();})();
-(function(){var chips=document.querySelectorAll('.chips .chip'),tiles=document.querySelectorAll('#home-tiles [data-group]');
-chips.forEach(function(c){c.addEventListener('click',function(){var g=c.getAttribute('data-chip');
-chips.forEach(function(o){o.setAttribute('aria-pressed',o===c?'true':'false');});
-tiles.forEach(function(t){t.hidden=!(g==='all'||t.getAttribute('data-group')===g);});});});})();
+var seen=true;if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[0].isIntersecting;}).observe(p.ownerSVGElement);
+setInterval(function(){if(!seen)return;t=t>=72?0:t+0.4;draw();},50);draw();})();
+(function(){var a=[].slice.call(document.querySelectorAll('.hb-toc a')),s=a.map(function(x){return document.querySelector(x.getAttribute('href'));}),busy=false;
+function mark(){busy=false;var k=-1;s.forEach(function(e,i){if(e.getBoundingClientRect().top<160)k=i;});
+a.forEach(function(x,i){if(i===k)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current');});}
+addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(mark);}},{passive:true});mark();})();
 </script>"""
     return layout(SITE_NAME, body, "index.html", scripts=script)
 
@@ -1123,29 +1115,31 @@ TIER_LEGEND = ('<p class="tier-legend small muted"><b>T0</b> engine defaults · 
                '<b>T2</b> expert settings, each named on the model page. Percentages are each result\'s difference from the right answer.</p>')
 
 
-def test_card(m: dict, runs: dict, up: str = "", status_text: str | None = None, compact: bool = False) -> str:
-    """A tile for one test: picture, topic, question and how the models did.
+def test_row(m: dict, runs: dict) -> str:
+    """The home page's row for one test: picture, question, what a model must do, and the results in one line."""
+    sid = sid_of(m["test_id"])
+    st = story(m)
+    by = runs.get(m["test_id"]) or {}
+    scored = {k: c for k, c in by.items() if SOLVER.get(k, {}).get("kind") != "compat" or m["track"] == "B"}
+    rows = list(ORDER(scored)) if scored else []
+    real = [r for r in rows if SOLVER[r["key"]]["kind"] != "suite"] or rows
+    best = [r["score"] for r in real if r.get("score") is not None]
+    res = f'{plural(len(real), "model")} run' if real else "Not run yet"
+    if best:
+        res += f', <span>closest {esc(measures.short(min(best, key=abs)))}</span>'
+    must = (st.get("must") or [""])[0]
+    return (f'<li><a href="tests/{sid}.html">{tile_svg(sid)}'
+            f'<span class="q"><span class="t">{esc(st["name"])}</span>{esc(st["question"])} <span class="id">{esc(sid)}</span></span>'
+            + (f'<span class="m">Passes if it can {esc(must[:1].lower() + must[1:])}.</span>' if must else '<span class="m"></span>')
+            + f'<span class="r">{res}</span></a></li>')
 
-    compact: the home page's tile, which explains the test (picture, question, what a model must do)
-    and keeps the results to one line."""
+
+def test_card(m: dict, runs: dict, up: str = "", status_text: str | None = None) -> str:
+    """A tile for one test: picture, topic, question and how the models did."""
     sid = sid_of(m["test_id"])
     st = story(m)
     by = runs.get(m["test_id"]) or {}
     scored = [k for k in by if SOLVER.get(k, {}).get("kind") != "compat" or m["track"] == "B"]
-    if compact:
-        rows_ = [r for r in ORDER({k: by[k] for k in scored})] if scored else []
-        real_ = [r for r in rows_ if SOLVER[r["key"]]["kind"] != "suite"] or rows_
-        must = (st.get("must") or [""])[0]
-        must = must[:1].upper() + must[1:] if must else ""
-        res = (f'{plural(len(real_), "model")} run' if real_ else "Not run yet")
-        best = [r["score"] for r in real_ if r.get("score") is not None]
-        if best:
-            res += f', closest {esc(measures.short(min(best, key=abs)))}'
-        return (f'<a class="card test-card compact" href="{up}tests/{sid}.html" data-group="{st["group"]}">{tile_svg(sid)}'
-                f'<div class="body"><div class="tc-kick"><span>{esc(GROUPS.get(st["group"], ""))}</span><span>{esc(sid)}</span></div>'
-                f'<h3>{esc(st["name"])}</h3><p class="tc-q">{esc(st["question"])}</p>'
-                + (f'<p class="tc-must">Passes if it can {esc(must[:1].lower() + must[1:])}.</p>' if must else "")
-                + f'<div class="tc-result">{res}</div></div></a>')
     if status_text:
         score = f'<div class="tc-score">{esc(status_text)}</div>'
     elif scored:
@@ -1341,7 +1335,6 @@ def results_page(manifests: list[dict], runs: dict, parity, census) -> str:
 </section>
 <div class="filters" role="group" aria-label="Filter tests">{filters}
   <div class="view-toggle" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true">Cards</button><button type="button" data-view="table" aria-pressed="false">Table</button></div>
-  </div>
 </div>{TIER_LEGEND}
 <div id="view-cards">{test_gallery(shown, runs, _need)}{in_preparation(drafts)}</div>
 <div id="view-table">
