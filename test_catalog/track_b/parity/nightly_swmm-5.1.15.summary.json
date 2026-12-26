@@ -6,9 +6,9 @@
   "candidate_version": "5.1.15",
   "models": 500,
   "status": {
-    "scored": 469,
+    "scored": 470,
     "candidate_error": 21,
-    "candidate_timeout": 6,
+    "candidate_timeout": 5,
     "nothing_reported": 4
   },
   "within_pct": {
