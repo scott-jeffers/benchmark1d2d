@@ -8,8 +8,8 @@
   "status": {
     "scored": 469,
     "candidate_error": 21,
-    "candidate_timeout": 7,
-    "nothing_reported": 3
+    "candidate_timeout": 6,
+    "nothing_reported": 4
   },
   "within_pct": {
     "1": 430,
