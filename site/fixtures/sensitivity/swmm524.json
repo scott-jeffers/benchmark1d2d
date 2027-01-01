@@ -1,7 +1,7 @@
 {
  "model": "swmm524",
  "engine": "EPA SWMM 5.2.4 (swmm-toolkit 0.17.0)",
- "date": "2026-12-01",
+ "date": "2027-01-01",
  "script": "scripts/sensitivity_swmm.py",
  "variants": {
   "published": "As published (the harness's settings)",
@@ -154,14 +154,14 @@
     "published": {
      "completed": true,
      "percent_difference": 0.0024047658264260245,
-     "observed_order": 1.736701791334475,
+     "observed_order": 1.7367017913344749,
      "engine_flagged": false,
      "steps_not_converging_pct": 1.08
     },
     "default-iteration": {
      "completed": true,
      "percent_difference": 0.0024025597104167704,
-     "observed_order": 1.7387249092373467,
+     "observed_order": 1.738724909237347,
      "engine_flagged": false,
      "steps_not_converging_pct": 0.14
     },
@@ -175,35 +175,35 @@
     "normal-flow-froude": {
      "completed": true,
      "percent_difference": 0.002152325911370469,
-     "observed_order": 1.8143895124819147,
+     "observed_order": 1.814389512481915,
      "engine_flagged": false,
      "steps_not_converging_pct": 0.0
     },
     "normal-flow-slope": {
      "completed": true,
      "percent_difference": 0.0024047658264260245,
-     "observed_order": 1.736701791334475,
+     "observed_order": 1.7367017913344749,
      "engine_flagged": false,
      "steps_not_converging_pct": 1.08
     },
     "damping-none": {
      "completed": true,
      "percent_difference": 0.0024047658264260245,
-     "observed_order": 1.736701791334475,
+     "observed_order": 1.7367017913344749,
      "engine_flagged": false,
      "steps_not_converging_pct": 1.08
     },
     "damping-full": {
      "completed": true,
      "percent_difference": 0.10601547073455046,
-     "observed_order": 0.038969453083640485,
+     "observed_order": 0.03896945308364055,
      "engine_flagged": false,
      "steps_not_converging_pct": 0.81
     },
     "variable-step-0.5": {
      "completed": true,
      "percent_difference": 0.0024052088073425845,
-     "observed_order": 1.7365689244438995,
+     "observed_order": 1.7365689244438993,
      "engine_flagged": false,
      "steps_not_converging_pct": 0.6
     }
